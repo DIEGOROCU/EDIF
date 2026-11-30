@@ -607,3 +607,233 @@ El siguiente resultado fundamental establece que el carácter autónomo del sist
     \]
     Hemos demostrado que si $\Gamma_x \cap \Gamma_y \neq \emptyset$, entonces necesariamente $\Gamma_x = \Gamma_y$. Tomando el contrarrecíproco, se concluye que si $\Gamma_x \neq \Gamma_y$, entonces $\Gamma_x \cap \Gamma_y = \emptyset$, lo que prueba que las órbitas forman una partición disjunta de $\mathbb{R}^N$.
 \end{proof}
+
+\subsection{Propiedades de trayectorias y curvas integrales}
+
+De los sistemas autónomos podemos sacar varias propiedades fundamentales de las trayectorias y curvas integrales:
+
+\begin{teorema}[Propiedades de trayectorias y curvas integrales]
+    Sea el sistema autónomo:
+    \[
+        \begin{cases}
+            u' = f(u) \\
+            u(0) = x \in \mathbb{R}^N
+        \end{cases}
+        \qquad \text{con } f \in \mathcal{C}^1(\mathbb{R}^N; \, \mathbb{R}^N).
+    \]
+    Entonces se dan las siguientes propiedades:
+    \begin{enumerate}
+        \item Las trayectorias no se cruzan:
+        \[
+            \begin{cases}
+                \Gamma_x =
+                \{
+                    u(t;x) : t \in I_x = (T_{\min(x), T_{\max(x)}})
+                \}\\
+                \Gamma_y =
+                \{
+                    u(t;y) : t \in I_y = (T_{\min(y), T_{\max(y)}})
+                \}\\
+                \Gamma_x \neq \Gamma_y
+            \end{cases}
+            \implies
+            \Gamma_x \cap \Gamma_y = \emptyset.
+        \]
+        \item Todo arco compacto de curva integral sin equilibrios se recorre en tiempo finito.
+        \begin{center}
+            \begin{tikzpicture}[scale=1.1]
+                % Curva base en forma de infinito (lemniscata/ocho)
+                \draw[thick, gray!80, smooth, domain=0:360, samples=200] 
+                    plot ({2.2*cos(\x)}, {0.9*sin(2*\x)});
+
+                % Arco compacto resaltado desde x hasta y en el lóbulo derecho (en sentido horario)
+                % En esta parametrización:
+                % t = 65° -> arriba a la derecha (punto x)
+                % t = 0°  -> extremo derecho
+                % t = -65° -> abajo a la derecha (punto y)
+                \draw[ultra thick, blue!75!black, smooth, domain=65:-65, samples=80] 
+                    plot ({2.2*cos(\x)}, {0.9*sin(2*\x)});
+
+                % Flecha indicando el sentido del flujo (en t = 35° hacia abajo-derecha)
+                \draw[->, >=stealth, ultra thick, blue!75!black] 
+                    ({2.2*cos(36)}, {0.9*sin(72)}) -- ({2.2*cos(33)}, {0.9*sin(66)});
+
+                % Punto de equilibrio en el cruce central (0,0)
+                \fill[black] (0,0) circle (2.6pt);
+
+                % Punto inicial x (en t = 65°)
+                \fill[blue!75!black] ({2.2*cos(65)}, {0.9*sin(130)}) circle (2pt) 
+                    node[above left, black] {$x$};
+
+                % Punto final y (en t = -65°)
+                \fill[blue!75!black] ({2.2*cos(-65)}, {0.9*sin(-130)}) circle (2pt) 
+                    node[below left, black] {$y$};
+            \end{tikzpicture}
+        \end{center}
+        \item  Toda curva integral de Jordan (cerrada y simple) sin equilibrios es la órbita (o trayectoria) de una solución periódica no trivial (que no es un equilibrio).
+        \item Sobre una curva integral siempre se necesita un tiempo infinito para alcanzar o abandonar un equilibrio.
+    \end{enumerate}
+\end{teorema}
+
+\begin{proof}
+    Demostremos cada apartado por separado:
+    \begin{enumerate}
+        \item Este resultado es una consecuencia directa de la Proposición anterior, se puede demostrar definiendo:
+        \begin{center}
+            \begin{tikzpicture}[scale=1.1]
+                % Ejes
+                \draw[->] (-1.5,0) -- (3.5,0) node[right] {$t$};
+                \draw[->] (0,-0.5) -- (0,3.2) node[above] {$u(t)$};
+
+                % Coordenadas del punto de corte (t_0, z)
+                % Curva 1: u(t;x) = 1.5*exp(-0.5*(t - 1.5)) + 0.5 -> en t=1.5 vale 2.0
+                % Curva 2: u(t;y) = 1.5*exp(0.5*(t - 1.5)) + 0.5  -> en t=1.5 vale 2.0
+                \def\tzero{1.5}
+                \def\zval{2.0}
+
+                % Curva u(t; x)
+                \draw[thick, blue!70!black, domain=-0.3:3.0, samples=100, ->] 
+                    plot ({\x}, {1.5*exp(-0.5*(\x - 1.5)) + 0.5}) node[right] {$u(t; x)$};
+
+                % Curva u(t; y)
+                \draw[thick, red!70!black, domain=-0.5:2.4, samples=100, ->] 
+                    plot ({\x}, {1.5*exp(0.5*(\x - 1.5)) + 0.5}) node[above right] {$u(t; y)$};
+
+                % Líneas punteadas desde los ejes hasta el corte
+                \draw[dashed, gray] (0,\zval) node[left, black] {$z$} -- (\tzero,\zval);
+                \draw[dashed, gray] (\tzero,0) node[below, black] {$t_0$} -- (\tzero,\zval);
+
+                % Punto de intersección
+                \fill[black] (\tzero,\zval) circle (2.2pt);
+            \end{tikzpicture}
+        \end{center}
+        \[
+            z \in \Gamma_x \cap \Gamma_y \implies
+            \begin{cases}
+                u(t_x; x) = z \\
+                u(t_y; y) = z
+            \end{cases}
+            \implies
+        \]
+        \[
+            \implies
+            v(t) = u(t + \underbrace{t_x - t_y}_{\tau}; x) = u(t + \tau; x) \implies
+            v'(t) = 
+            u'(t + \tau; x) = 
+            f(u(t + \tau; x)) = f(v(t))
+        \]
+        Que está definida si y solo si:
+        \[
+            t + t_x - t_y \in I_x \iff t \in t_y - t_x + I_x = 
+            (T_{\min}(x) + t_y - t_x, \, T_{\max}(x) + t_y - t_x)
+        \]
+        De lo que nos permite calcular:
+        \[
+            v(t_y) = u(t_y + t_x - t_y; x) = u(t_x; x) = z
+        \]
+        Por unicidad de la solución maximal del problema de Cauchy, ambas soluciones y sus respectivos intervalos maximales de existencia deben coincidir, es decir, $v(t) = u(t; y)$ para todo
+        \[
+            t \in I_y = I_x - \tau = \big(T_{\min}(x) - \tau, \, T_{\max}(x) - \tau\big) = \big(T_{\min}(y), \, T_{\max}(y)\big).
+        \]
+        Calculando ahora la órbita $\Gamma_y$ mediante el cambio de variable $s = t + \tau$, obtenemos:
+        \[
+            \Gamma_y = \{ u(t; y) : t \in I_y \} = \{ u(t + \tau; x) : t \in I_x - \tau \} = \{ u(s; x) : s \in I_x \} = \Gamma_x,
+        \]
+        Lo cual contradice la hipótesis $\Gamma_x \neq \Gamma_y$. Por lo tanto, $\Gamma_x \cap \Gamma_y = \emptyset$.
+        \item Supongamos por reducción al absurdo que un arco compacto $\widehat{xy}$ sin puntos de equilibrio se recorre en tiempo infinito. Tras una traslación temporal si fuese necesario, podemos asumir que $u(0) = x$ y que $u([0, \infty)) \subseteq \widehat{xy}$.
+
+        Dado que $\widehat{xy}$ no contiene puntos de equilibrio, se tiene $f(z) \neq 0$ para todo $z \in \widehat{xy}$, por lo que la curva es regular y, por la propiedad anterior, no se autointerseca. Al tratarse de un arco compacto y regular, su longitud total $l$ es finita:  
+        \[
+            l = \int_0^{\infty} \| u'(t) \| \, dt = \int_0^{\infty} \underbrace{\| f(u(t)) \|}_{\phi(t)} \, dt < \infty.
+        \]
+        Como $\phi(t) \ge 0$ es continua y su integral impropia converge, necesariamente $\liminf_{t \to +\infty} \phi(t) = 0$ (en caso contrario, existirían $\varepsilon > 0$ y $T > 0$ tales que $\phi(t) \ge \varepsilon$ para todo $t \ge T$, haciendo divergir la integral). Por tanto, existe una sucesión de tiempos $t_n \to +\infty$ tal que
+        \[
+            \lim_{n \to \infty} \phi(t_n) = \lim_{n \to \infty} \| f(u(t_n)) \| = 0.
+        \]
+        Por otro lado, la sucesión $\{ u(t_n) \}_{n \in \mathbb{N}}$ está contenida en el conjunto compacto $\widehat{xy}$, por lo que existe una subsucesión $\{ u(t_{n_m}) \}$ convergente hacia un punto $\omega \in \widehat{xy}$. Por continuidad de $f$, pasando al límite obtenemos:
+        \[
+            \| f(\omega) \| = \lim_{m \to \infty} \| f(u(t_{n_m})) \| = 0 \implies f(\omega) = 0.
+        \]
+        En consecuencia, $\omega \in \widehat{xy}$ es un punto de equilibrio del sistema, lo cual contradice la hipótesis de partida. Así, el arco $\widehat{xy}$ debe recorrerse en tiempo finito.
+        \item Partiendo de la solución maximal $u(t; x)$ que genera la curva integral de Jordan $\Gamma_x$, y supongamos que $\exists T \in I_x : u(T; x) = u(0; x) = x$. Sea por tanto:
+        \[
+            v(t) = u(t + T; x) \implies
+            v(0) = u(T; x) = x = u(0; x) \implies
+            u(t + T; x) = u(t; x) \quad \forall t \in \mathbb{R}
+        \]
+        Por unicidad de la solución maximal, $u(t; x)$ es $T$-periódica y no trivial (ya que $\Gamma_x$ es una curva integral sin equilibrios).
+        \item Supongamos que en $I_x$ se alcanza un equilibrio en tiempo finito, que a priori tiene dos posibilidades:
+        \[
+            I_x =
+            \begin{cases}
+                (T_{\min}(x), \, T_{\max}(x)) \\
+                (T_{\min}(x), \, T_{\max}(x)] \\
+            \end{cases}
+        \]
+        Sin embargo, el intervalo no puede ser abierto, ya que por el 2º Teorema fundamental la solución debe explotar al ser $T_{\max}(x)$ finito, lo que contradice la hipótesis de que se alcanza un equilibrio (que es un punto finito). Pero no puede ser cerrado, ya que entonces la solución debería cortar la curva integral en el punto de equilibrio, lo que contradice la primera propiedad de no intersección de trayectorias. Por lo tanto, se necesita un tiempo infinito para alcanzar o abandonar un equilibrio.
+    \end{enumerate}
+\end{proof}
+
+Tras haber visto estas 4 propiedades, llegamos a un resultado muy importante que resume este teorema en una única frase.
+
+\begin{proposición}
+    Los equilibrios de una curva integral la dividen en trayectorias.
+    \begin{center}
+        \begin{tikzpicture}[scale=1.05, >=stealth]
+            % ---------------------------------------------------------
+            % 1. Tres circunferencias solapadas (curva integral)
+            % Centros en (-1.3, 0), (0, 0) y (1.3, 0) con radio 1.2
+            % Intersecciones en x = ±0.65, y = ±sqrt(1.2^2 - 0.65^2) ≈ ±1.0087
+            % ---------------------------------------------------------
+            \draw[thick, gray!80] (-1.3, 0) circle (1.2);
+            \draw[thick, gray!80] (0, 0)    circle (1.2);
+            \draw[thick, gray!80] (1.3, 0)  circle (1.2);
+
+            % ---------------------------------------------------------
+            % 2. Trayectoria destacada u(t) entre e_1 y e_2 (arco exterior derecho)
+            % Ángulo de (0.65, 1.0087) respecto a (1.3, 0): atan2(1.0087, -0.65) ≈ 122.8°
+            % Ángulo de (0.65, -1.0087) respecto a (1.3, 0): -122.8°
+            % ---------------------------------------------------------
+            \draw[ultra thick, blue!75!black] 
+                ({1.3 + 1.2*cos(122.8)}, {1.2*sin(122.8)}) 
+                arc (122.8:-122.8:1.2);
+
+            % Flechas indicando el sentido del flujo (horario en los lóbulos exteriores)
+            \draw[->, thick, gray!80] (-2.5, -0.05) -- (-2.5, 0.05);   % Izquierda (subiendo)
+            \draw[->, thick, gray!80] (0, 1.2) -- (0.05, 1.2);          % Arriba centro
+            \draw[->, thick, gray!80] (0, -1.2) -- (-0.05, -1.2);       % Abajo centro
+            \draw[->, ultra thick, blue!75!black] (2.5, 0.05) -- (2.5, -0.05); % Derecha u(t) (bajando)
+
+            % Flechas en los arcos interiores (sentido antihorario en el anillo central)
+            \draw[->, thick, gray!80] (-0.1, 0.05) -- (-0.1, -0.05);
+            \draw[->, thick, gray!80] (-1.2, -0.05) -- (-1.2, 0.05);
+            \draw[->, thick, gray!80] (1.2, 0.05) -- (1.2, -0.05);
+            \draw[->, thick, gray!80] (0.1, -0.05) -- (0.1, 0.05);
+
+            % ---------------------------------------------------------
+            % 3. Puntos de equilibrio en las cuatro intersecciones
+            % ---------------------------------------------------------
+            \filldraw[fill=white, draw=black, thick] (-0.65,  1.0087) circle (2.2pt);
+            \filldraw[fill=white, draw=black, thick] (-0.65, -1.0087) circle (2.2pt);
+            \filldraw[fill=white, draw=black, thick] ( 0.65,  1.0087) circle (2.2pt) 
+                node[above=3pt, black] {$e_1$};
+            \filldraw[fill=white, draw=black, thick] ( 0.65, -1.0087) circle (2.2pt) 
+                node[below=3pt, black] {$e_2$};
+
+            % Etiquetas generales de equilibrios (como en la pizarra)
+            \node[above, font=\small] at (0.65, 1.45) {equilibrios};
+            \node[below, font=\small] at (0.65, -1.45) {equilibrios};
+
+            % ---------------------------------------------------------
+            % 4. Señalización de u(t) y límites a la derecha
+            % ---------------------------------------------------------
+            \draw[->, thick, black] (2.6, 0) -- (3.1, 0) node[right] {$u(t)$};
+
+            \node[anchor=west, align=left] at (3.6, 1.1) {\underline{Trayectorias:}};
+            \node[anchor=west, align=left] at (3.6, 0.2) {
+                $\displaystyle \lim_{t \to +\infty} u(t) = e_2$ \\[10pt]
+                $\displaystyle \lim_{t \to -\infty} u(t) = e_1$
+            };
+        \end{tikzpicture}
+    \end{center}
+\end{proposición}
