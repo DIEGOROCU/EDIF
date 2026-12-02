@@ -837,3 +837,583 @@ Tras haber visto estas 4 propiedades, llegamos a un resultado muy importante que
         \end{tikzpicture}
     \end{center}
 \end{proposición}
+
+\begin{proposición}[Propiedad 5 ($N = 2$)]
+    Toda órbita de una solución periódica no trivial en $\mathbb{R}^2$ encierra un punto de equilibrio.
+\end{proposición}
+
+\begin{proof}
+    Consideremos el sistema autónomo plano $u' = f(u)$, donde $f \colon \mathbb{R}^2 \to \mathbb{R}^2$ es un campo vectorial de clase $\mathcal{C}^1$, y sea $\gamma_0 = \{ u(t) : t \in [0, T] \}$ la órbita (curva de Jordan) asociada a una solución $T$-periódica no trivial $u(t)$. Al ser no trivial, la velocidad tangente nunca se anula sobre la órbita: $u'(t) = f(u(t)) \neq 0$ para todo $t \in [0, T]$.
+
+    \begin{center}
+    \begin{tikzpicture}[>=stealth, scale=1.1]
+        % Curva cerrada gamma_0 (órbita periódica)
+        \draw[thick, red!75!black] (0,0) circle (1.35);
+        \node[below right, red!75!black] at (0.95, -0.95) {$\gamma_0$};
+
+        % Flechas de sentido antihorario sobre gamma_0
+        \draw[->, thick, red!75!black] (-1.35, 0.05) -- (-1.35, -0.05);
+        \draw[->, thick, red!75!black] (0.05, -1.35) -- (0.15, -1.35);
+
+        % Punto u(t) y vector tangente f(u(t))
+        \fill[red!75!black] (0, 1.35) circle (1.8pt) node[below=2pt, font=\small] {$u(t)$};
+        \draw[->, thick, red!75!black] (0, 1.35) -- (-1.1, 1.35) node[above, font=\small] {$f(u(t))$};
+
+        % Curva interior contraída alrededor de c_1(t)
+        \draw[thick, blue!75!black] (0.35, 0.35) circle (0.38);
+        \fill[blue!75!black] (0.35, 0.35) circle (1.5pt);
+        \node[right, blue!75!black, font=\small] at (0.75, 0.55) {$c_1(t)$};
+        \node[below, blue!75!black, font=\small] at (0.35, -0.05) {$\gamma_s$};
+
+        % Estrella de direcciones de f (vuelta completa) a la derecha
+        \begin{scope}[shift={(3.6, 0)}]
+            \foreach \ang in {0, 60, 120, 180, 240, 300} {
+                \draw[->, thick, red!65!black] (0,0) -- ({\ang}:0.85);
+            }
+        \end{scope}
+    \end{tikzpicture}
+    \end{center}
+
+    Supongamos por reducción al absurdo que en el interior del dominio acotado por $\gamma_0$ no existe ningún punto de equilibrio, es decir, $f(z) \neq 0$ para todo $z$ en el cierre del interior de $\gamma_0$.
+
+    El número de vueltas (índice de rotación) del campo vectorial $f$ a lo largo de la órbita $\gamma_0$ es $V_{\gamma_0}(f) = 1$ (al tratarse de una curva cerrada simple cuya tangente $u'(t) = f(u(t))$ da una vuelta completa). Como el número de vueltas es un invariante topológico respecto de deformaciones continuas en $\mathbb{R}^2 \setminus \{0\}$, si tomamos una homotopía $\{\gamma_s\}_{s \in [0,1]}$ dentro de la región encerrada por $\gamma_0$ que contraiga $\gamma_0$ hasta una curva cerrada $\gamma_1$ arbitrariamente pequeña (una circunferencia $C_\varepsilon(z_0)$ de radio $\varepsilon > 0$ alrededor de un punto interior $z_0 = c_1(t)$), debe conservarse el índice:
+    \[
+        V_{\gamma_s}(f) = 1 \qquad \forall s \in [0, 1], \qquad \text{y en particular} \qquad V_{\gamma_1}(f) = 1 \neq 0.
+    \]
+
+    Sin embargo, como $f$ es continua y $f(z_0) \neq 0$, para un radio $\varepsilon > 0$ suficientemente pequeño todos los vectores $f(z)$ sobre la circunferencia $C_\varepsilon(z_0)$ apuntan prácticamente en la misma dirección que $f(z_0)$, quedando contenidos en un cono estrecho que no permite dar ninguna vuelta completa alrededor del origen. En consecuencia, $V_{C_\varepsilon(z_0)}(f) = 0$.
+
+    \begin{center}
+    \begin{tikzpicture}[>=stealth, scale=1.1]
+        % Circunferencia pequeña C_epsilon(z_0)
+        \draw[thick, blue!75!black] (0,0) circle (0.8);
+        \fill[blue!75!black] (0,0) circle (1.5pt);
+        \draw[dashed, black] (0,0) -- (0.8,0) node[midway, above, font=\small] {$\varepsilon$};
+        \fill[blue!75!black] (0,-0.8) circle (1.5pt);
+        \draw[->, thick, blue!75!black] (0,-0.8) -- (0,-1.7) node[right, font=\small] {$f(z)$};
+
+        % Haz de vectores f(z) apuntando casi en la misma dirección
+        \begin{scope}[shift={(2.6, 0.3)}]
+            \foreach \ang in {-105, -97, -90, -83, -75} {
+                \draw[->, thick, blue!75!black] (0,0) -- ({\ang}:1.4);
+            }
+            \node[below, blue!75!black, font=\small] at (0,-1.45) {$f(z)$};
+        \end{scope}
+
+        \node[anchor=west, blue!75!black] at (4.0, -0.3) {$V_{C_\varepsilon(z_0)}(f) = 0$ \quad con $\varepsilon > 0$ muy pequeño.};
+    \end{tikzpicture}
+    \end{center}
+
+    Esto entra en contradicción con $V_{\gamma_1}(f) = 1 \neq 0$. Por lo tanto, $f$ debe anularse en algún punto interior a $\gamma_0$, es decir, toda órbita periódica no trivial encierra al menos un punto de equilibrio.
+\end{proof}
+
+\subsection{Modelos no lineales}
+
+Tras estudiar los fundamentos de la dinámica autónoma general, analizamos cuatro bloques clásicos de modelos no lineales en el plano:
+\begin{itemize}
+    \item \textbf{Presa y depredador (Lotka-Volterra).}
+    \item \textbf{Modelo de competición (Lotka-Volterra).}
+    \item \textbf{Sistemas conservativos planos.}
+    \item \textbf{Métodos avanzados para modelos no lineales.}
+\end{itemize}
+
+\subsubsection{Modelo presa-depredador de Lotka-Volterra}
+
+Partimos de las dinámicas desacopladas de dos especies aisladas:
+\begin{itemize}
+    \item En ausencia de depredadores, la población de presas $u(t)$ crece exponencialmente:
+    \[
+        u' = \lambda u \implies u(t) = e^{\lambda t} u_0 \uparrow +\infty \quad \text{si } t \to +\infty \quad (\lambda > 0).
+    \]
+    \item En ausencia de presas, la población de depredadores $v(t)$ decae exponencialmente:
+    \[
+        v' = -\mu v \implies v(t) = e^{-\mu t} v_0 \downarrow 0 \quad \text{si } t \to +\infty \quad (\mu > 0).
+    \]
+\end{itemize}
+Al acoplar ambas especies mediante un término de interacción proporcional al producto de sus poblaciones (con tasas $b, c > 0$), obtenemos el sistema:
+\[
+    \begin{cases}
+        u' = \lambda u - b u v = (\lambda - b v) u \\
+        v' = -\mu v + c u v = (-\mu + c u) v.
+    \end{cases}
+\]
+Realizamos un cambio de escala lineal $u = \alpha U$ y $v = \beta V$ ($\alpha, \beta > 0$):
+\[
+    \begin{cases}
+        \alpha U' = \lambda \alpha U - b \alpha \beta U V \\
+        \beta V' = -\mu \beta V + c \alpha \beta U V
+    \end{cases}
+    \implies
+    \begin{cases}
+        U' = \lambda U - b \beta U V \\
+        V' = -\mu V + c \alpha U V.
+    \end{cases}
+\]
+Escogiendo $\alpha = \frac{1}{c}$ y $\beta = \frac{1}{b}$ (es decir, $u = \frac{U}{c}$ y $v = \frac{V}{b}$), se eliminan los coeficientes de interacción y el sistema se reduce a:
+\[
+    \begin{cases}
+        U' = \lambda U - U V \\
+        V' = -\mu V + U V.
+    \end{cases}
+\]
+Renombrando de nuevo las variables $(U, V)$ como $(u, v)$, nos queda el problema de Cauchy reescalado:
+\[
+    \begin{cases}
+        u' = \lambda u - u v = (\lambda - v) u \\
+        v' = -\mu v + u v = (-\mu + u) v \\
+        u(0) = u_0 \geq 0, \qquad v(0) = v_0 \geq 0.
+    \end{cases}
+\]
+Nos interesa estudiar el caso estrictamente positivo $u_0, v_0 > 0$ (primer cuadrante abierto), pues sobre los ejes coordenados la dinámica es trivial:
+\begin{itemize}
+    \item Si $u_0 = 0$, entonces $u \equiv 0$ y $v(t) = e^{-\mu t} v_0$.
+    \item Si $v_0 = 0$, entonces $v \equiv 0$ y $u(t) = e^{\lambda t} u_0$.
+\end{itemize}
+
+\paragraph{Equilibrios y campo de direcciones.}
+Igualando las derivadas a cero, $(\lambda - v)u = 0$ y $(-\mu + u)v = 0$, obtenemos dos puntos de equilibrio en el primer cuadrante: el origen $(0, 0)$ y el \textbf{estado de coexistencia} $(\mu, \lambda)$. Estudiamos el sistema en el primer cuadrante por su sentido biológico e histórico.
+
+\begin{center}
+\begin{tikzpicture}[>=stealth, scale=1.05]
+    \draw[->] (-0.3, 0) -- (4.2, 0) node[right] {$u$};
+    \draw[->] (0, -0.3) -- (0, 3.2) node[above] {$v$};
+    \draw[dashed, blue!70!black] (2.0, 0) node[below, font=\small] {$u = \mu$} -- (2.0, 2.8);
+    \draw[dashed, blue!70!black] (0, 1.6) node[left, font=\small] {$v = \lambda$} -- (3.8, 1.6);
+    \fill[teal] (2.0, 1.6) circle (2pt) node[above right] {$(\mu, \lambda)$};
+    \fill[blue!70!black] (0, 0) circle (2pt);
+\end{tikzpicture}
+\end{center}
+
+Al ser el campo vectorial de clase $\mathcal{C}^\infty$, se aplica la teoría de Cauchy-Lipschitz, garantizando para cada dato inicial $(u_0, v_0)$ una única solución maximal $(I, u, v)$ y su correspondiente órbita:
+\[
+    \Gamma_{(u_0, v_0)} = \{ (u(t), v(t)) : t \in I \},
+\]
+cuyo vector tangente en cada instante $t \in I$ viene dado por $(u'(t), v'(t)) = \bigl((\lambda - v(t))u(t), \, (-\mu + u(t))v(t)\bigr)$.
+
+\begin{center}
+\begin{tikzpicture}[>=stealth, scale=1.05]
+    \draw[thick, blue!70!black] (-0.5, 2.2) .. controls (0.6, 1.1) and (2.0, 0.5) .. (3.3, 0.25);
+    \fill[blue!70!black] (0.5, 1.25) circle (1.8pt) node[above right, font=\small] {$(u_0, v_0)$};
+    \fill[blue!70!black] (1.6, 0.72) circle (1.8pt) node[above right, font=\small] {$(u(t), v(t))$};
+    \draw[->, thick, teal] (1.6, 0.72) -- (3.2, 0.0) node[right, font=\small] {$(u'(t), v'(t)) = \bigl((\lambda - v(t))u(t), \, (-\mu + u(t))v(t)\bigr)$};
+\end{tikzpicture}
+\end{center}
+
+Analizando el signo de cada componente en el primer cuadrante ($u, v > 0$):
+\[
+    u' = (\lambda - v) u
+    \begin{cases}
+        > 0 & \text{si } v < \lambda \\
+        = 0 & \text{si } v = \lambda \\
+        < 0 & \text{si } v > \lambda,
+    \end{cases}
+    \qquad
+    v' = (-\mu + u) v
+    \begin{cases}
+        > 0 & \text{si } u > \mu \\
+        = 0 & \text{si } u = \mu \\
+        < 0 & \text{si } u < \mu.
+    \end{cases}
+\]
+Esto determina el \textbf{campo de direcciones} alrededor del equilibrio $(\mu, \lambda)$:
+
+\begin{center}
+\begin{tikzpicture}[>=stealth, scale=1.1]
+    \draw[->] (-0.3, 0) -- (4.5, 0) node[right] {$u$};
+    \draw[->] (0, -0.3) -- (0, 3.5) node[above] {$v$};
+    \draw[dashed, blue!70!black] (2.2, 0) node[below, font=\small] {$u = \mu$} -- (2.2, 3.3);
+    \draw[dashed, blue!70!black] (0, 1.7) node[left, font=\small] {$v = \lambda$} -- (4.2, 1.7);
+    \fill[blue!70!black] (2.2, 1.7) circle (2pt) node[above right, font=\small] {$(\mu, \lambda)$};
+
+    % Ejes
+    \draw[->, thick, blue!70!black] (0.9, 0) -- (1.4, 0);
+    \draw[->, thick, blue!70!black] (0, 1.2) -- (0, 0.7);
+
+    % Cuatro cuadrantes en torno a (mu, lambda)
+    \draw[->, thick, blue!70!black] (0.7, 1.1) -- (1.5, 0.4);
+    \draw[->, thick, blue!70!black] (2.8, 0.4) -- (3.7, 1.1);
+    \draw[->, thick, blue!70!black] (3.7, 2.2) -- (2.8, 2.9);
+    \draw[->, thick, blue!70!black] (1.5, 2.9) -- (0.7, 2.2);
+
+    % Sobre las rectas u=mu y v=lambda
+    \draw[->, thick, blue!70!black] (2.2, 0.8) -- (2.7, 0.8);
+    \draw[->, thick, blue!70!black] (2.2, 2.5) -- (1.7, 2.5);
+    \draw[->, thick, blue!70!black] (1.1, 1.7) -- (1.1, 1.2);
+    \draw[->, thick, blue!70!black] (3.2, 1.7) -- (3.2, 2.2);
+\end{tikzpicture}
+\end{center}
+
+Este análisis cualitativo muestra que las trayectorias giran en sentido antihorario en torno a $(\mu, \lambda)$, pero no basta por sí solo para decidir la naturaleza exacta del equilibrio (como ocurría para $N = 1$), pues las órbitas podrían ser espirales convergentes, espirales divergentes o curvas cerradas:
+
+\begin{center}
+\begin{tikzpicture}[>=stealth, scale=0.85]
+    % Foco estable
+    \begin{scope}[shift={(-3.2, 0)}]
+        \draw[thick, blue!70!black, domain=0:12, samples=120, ->] plot ({ -\x r }: { 1.0*exp(-0.15*\x) });
+        \fill[blue!70!black] (0,0) circle (1.5pt);
+    \end{scope}
+    % Foco inestable
+    \begin{scope}[shift={(0, 0)}]
+        \draw[thick, blue!70!black, domain=0:12, samples=120, ->] plot ({ \x r }: { 0.16*exp(0.15*\x) });
+        \fill[blue!70!black] (0,0) circle (1.5pt);
+    \end{scope}
+    % Centro
+    \begin{scope}[shift={(3.2, 0)}]
+        \draw[thick, blue!70!black] (0,0) circle (0.85);
+        \draw[->, thick, blue!70!black] (0, 0.85) -- (-0.1, 0.85);
+        \fill[blue!70!black] (0,0) circle (1.5pt);
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\paragraph{Cálculo de la integral primera mediante productos cruzados.}
+Para determinar la forma exacta de las curvas integrales cuando $u(t), v(t) > 0$, realizamos los productos cruzados entre ambas ecuaciones del sistema:
+\[
+    u'(t)\bigl[-\mu v(t) + u(t)v(t)\bigr] = v'(t)\bigl[\lambda u(t) - u(t)v(t)\bigr] \qquad \forall t \in I,
+\]
+es decir,
+\[
+    -\mu u'(t) v(t) + u'(t) u(t) v(t) = \lambda v'(t) u(t) - v'(t) u(t) v(t).
+\]
+Dividiendo ambos miembros por $u(t)v(t) > 0$:
+\[
+    -\mu \frac{u'(t)}{u(t)} + u'(t) = \lambda \frac{v'(t)}{v(t)} - v'(t)
+    \implies
+    \mu \frac{u'(t)}{u(t)} + \lambda \frac{v'(t)}{v(t)} - u'(t) - v'(t) = 0.
+\]
+Reconocemos en el primer miembro una derivada exacta respecto de $t$:
+\[
+    \bigl(\mu \log u(t) + \lambda \log v(t) - u(t) - v(t)\bigr)' = 0 \implies \text{constante}.
+\]
+Evaluando la constante en $t = 0$:
+\[
+    \mu \log u(t) + \lambda \log v(t) - u(t) - v(t) = \mu \log u_0 + \lambda \log v_0 - u_0 - v_0 \qquad \forall t \in I.
+\]
+Reagrupando los logaritmos y los términos lineales:
+\[
+    \mu \log \frac{u(t)}{u_0} + \lambda \log \frac{v(t)}{v_0} - \bigl(u(t) - u_0\bigr) - \bigl(v(t) - v_0\bigr) = 0 \qquad \forall t \in I,
+\]
+lo que equivale a:
+\[
+    \log \left(\frac{u(t)}{u_0}\right)^\mu - \bigl(u(t) - u_0\bigr) = \log \left(\frac{v(t)}{v_0}\right)^{-\lambda} + \bigl(v(t) - v_0\bigr) \qquad \forall t \in I.
+\]
+Tomando exponenciales, obtenemos la relación implícita conservada a lo largo de toda la trayectoria:
+\[
+    \left(\frac{u(t)}{u_0}\right)^\mu e^{-(u(t) - u_0)} = \left(\frac{v(t)}{v_0}\right)^{-\lambda} e^{v(t) - v_0} \qquad \forall t \in I.
+\]
+Por tanto, la curva integral asociada al dato inicial $(u_0, v_0)$ es:
+\[
+    C_{(u_0, v_0)} = \left\{ (u, v) \in \mathbb{R}_+^2 : \underbrace{\left(\frac{u}{u_0}\right)^\mu e^{-(u - u_0)}}_{\varphi(u)} = \underbrace{\left(\frac{v}{v_0}\right)^{-\lambda} e^{v - v_0}}_{\psi(v)} \right\} = \{ (u, v) \in \mathbb{R}_+^2 : \varphi(u) = \psi(v) \},
+\]
+verificándose $(u(t), v(t)) \in C_{(u_0, v_0)}$ para todo $t \in I$.
+
+\paragraph{Estudio analítico de $\varphi(u)$ y $\psi(v)$.}
+Analicemos por separado ambas funciones auxiliares:
+\begin{itemize}
+    \item Para $\varphi(u) = \left(\frac{u}{u_0}\right)^\mu e^{-(u - u_0)}$, se tiene $\varphi(u) > 0$ si $u > 0$, $\varphi(0) = 0$ y $\lim_{u \to +\infty} \varphi(u) = 0$. Derivando:
+    \[
+        \varphi'(u) = \mu \left(\frac{u}{u_0}\right)^{\mu - 1} \frac{1}{u_0} e^{-(u - u_0)} - \left(\frac{u}{u_0}\right)^\mu e^{-(u - u_0)}
+        = \left(\frac{u}{u_0}\right)^{\mu - 1} e^{-(u - u_0)} \frac{\mu - u}{u_0}
+        \begin{cases}
+            > 0 & \text{si } u < \mu \\
+            = 0 & \text{si } u = \mu \\
+            < 0 & \text{si } u > \mu.
+        \end{cases}
+    \]
+    Así, $\varphi$ crece en $(0, \mu)$, alcanza un único máximo global en $u = \mu$ y decrece hacia $0$ en $(\mu, +\infty)$:
+
+    \begin{center}
+    \begin{tikzpicture}[>=stealth, scale=1.0]
+        \draw[->] (-0.2, 0) -- (4.8, 0) node[right] {$u$};
+        \draw[->] (0, -0.2) -- (0, 2.5) node[above] {$\varphi(u)$};
+        \draw[thick, blue!75!black, domain=0:4.4, samples=120] plot (\x, { 3.6*(\x^1.6)*exp(-1.1*\x) });
+        \draw[dashed, blue!70!black] (1.454, 0) node[below, font=\small] {$\mu$} -- (1.454, 1.32);
+    \end{tikzpicture}
+    \end{center}
+
+    \item La función $\psi(v) = \left(\frac{v}{v_0}\right)^{-\lambda} e^{v - v_0}$ presenta el comportamiento recíproco (con parámetro $\lambda$ en lugar de $\mu$): $\lim_{v \to 0^+} \psi(v) = +\infty$, $\lim_{v \to +\infty} \psi(v) = +\infty$, decrece en $(0, \lambda)$, alcanza su único mínimo global en $v = \lambda$ y crece en $(\lambda, +\infty)$:
+
+    \begin{center}
+    \begin{tikzpicture}[>=stealth, scale=1.0]
+        \draw[->] (-0.2, 0) -- (4.5, 0) node[right] {$v$};
+        \draw[->] (0, -0.2) -- (0, 2.5) node[above] {$\psi(v)$};
+        \draw[thick, blue!75!black, domain=0.28:3.8, samples=120] plot (\x, { 0.45*((\x)^(-1.3))*exp(0.9*\x) });
+        \draw[dashed, blue!70!black] (1.444, 0) node[below, font=\small] {$\lambda$} -- (1.444, 1.03);
+    \end{tikzpicture}
+    \end{center}
+\end{itemize}
+
+Sabemos que $\varphi(u_0) = \psi(v_0) = 1$, y además $\varphi(\mu) \geq \varphi(u_0) = 1 = \psi(v_0) \geq \psi(\lambda)$, pues en caso contrario no habría puntos en común. Distinguimos dos situaciones:
+
+\begin{enumerate}
+    \item \textbf{Caso $\varphi(\mu) = \psi(\lambda)$:} Como $\varphi(u) \leq \varphi(\mu) = \psi(\lambda) \leq \psi(v)$, la única solución de $\varphi(u) = \psi(v)$ es $(u, v) = (\mu, \lambda)$, es decir, el punto de equilibrio.
+
+    \begin{center}
+    \begin{tikzpicture}[>=stealth, scale=0.9]
+        \begin{scope}[shift={(-3.0, 0)}]
+            \draw[->] (-0.2, 0) -- (3.8, 0) node[right] {$u$};
+            \draw[->] (0, -0.2) -- (0, 2.4) node[above] {$\varphi(u)$};
+            \draw[thick, blue!75!black, domain=0:3.5, samples=100] plot (\x, { 3.0*(\x^1.6)*exp(-1.2*\x) });
+            \draw[dashed, blue!70!black] (1.333, 0) node[below, font=\small] {$\mu$} -- (1.333, 0.96);
+            \draw[dashed, gray] (1.333, 0.96) -- (3.8, 0.96);
+        \end{scope}
+        \begin{scope}[shift={(2.0, 0)}]
+            \draw[->] (-0.2, 0) -- (3.8, 0) node[right] {$v$};
+            \draw[->] (0, -0.2) -- (0, 2.4) node[above] {$\psi(v)$};
+            \draw[thick, blue!75!black, domain=0.25:3.3, samples=100] plot (\x, { 0.42*((\x)^(-1.3))*exp(0.9*\x) });
+            \draw[dashed, blue!70!black] (1.444, 0) node[below, font=\small] {$\lambda$} -- (1.444, 0.96);
+            \draw[dashed, gray] (-1.2, 0.96) -- (1.444, 0.96);
+        \end{scope}
+    \end{tikzpicture}
+    \end{center}
+
+    \item \textbf{Caso $\varphi(\mu) > \psi(\lambda)$:} El nivel $\psi(\lambda)$ corta a la gráfica de $\varphi$ en dos puntos $u_-(\psi(\lambda)) < \mu < u_+(\psi(\lambda))$, mientras que para cada altura intermedia $\xi \in (\psi(\lambda), \varphi(\mu))$ existen dos abscisas $u_-(\xi) < \mu < u_+(\xi)$ con $\varphi(u_\pm(\xi)) = \xi$ y dos ordenadas $v_-(\xi) < \lambda < v_+(\xi)$ con $\psi(v_\pm(\xi)) = \xi$. En particular, para $u = \mu$ se tienen dos puntos $(\mu, v_\pm(\varphi(\mu))) \in C_{(u_0, v_0)}$, y en general $\varphi(u) = \psi\bigl(v_\pm(\varphi(u))\bigr)$ para todo $u \in [u_-(\psi(\lambda)), u_+(\psi(\lambda))]$.
+
+    \begin{center}
+    \begin{tikzpicture}[>=stealth, scale=0.95]
+        \begin{scope}[shift={(-3.2, 0)}]
+            \draw[->] (-0.2, 0) -- (4.0, 0) node[right] {$u$};
+            \draw[->] (0, -0.2) -- (0, 2.6) node[above] {$\varphi(u)$};
+            \draw[thick, blue!75!black, domain=0:3.7, samples=100] plot (\x, { 4.2*(\x^1.6)*exp(-1.15*\x) });
+            % Máximo en x = 1.6/1.15 = 1.391, valor ~ 1.437
+            \draw[dashed, blue!70!black] (1.391, 0) node[below, font=\small] {$\mu$} -- (1.391, 1.44);
+            % Nivel psi(lambda) ~ 0.85
+            \draw[dashed, blue!70!black] (0, 0.85) node[left, font=\small] {$\psi(\lambda)$} -- (4.0, 0.85);
+            \draw[dashed, blue!70!black] (0.58, 0) -- (0.58, 0.85);
+            \draw[dashed, blue!70!black] (2.63, 0) -- (2.63, 0.85);
+            \node[below left, blue!70!black, font=\scriptsize] at (0.65, -0.05) {$u_-(\psi(\lambda))$};
+            \node[below right, blue!70!black, font=\scriptsize] at (2.55, -0.05) {$u_+(\psi(\lambda))$};
+            % Nivel intermedio xi ~ 1.15
+            \draw[dash dot, red!70!black] (0, 1.15) -- (4.0, 1.15);
+            \draw[dash dot, red!70!black] (0.78, 0) -- (0.78, 1.15);
+            \draw[dash dot, red!70!black] (2.22, 0) -- (2.22, 1.15);
+            \node[below, red!70!black, font=\scriptsize] at (0.92, -0.35) {$u_-(\xi)$};
+            \node[below, red!70!black, font=\scriptsize] at (2.15, -0.35) {$u_+(\xi)$};
+        \end{scope}
+        \begin{scope}[shift={(2.2, 0)}]
+            \draw[->] (-0.2, 0) -- (4.0, 0) node[right] {$v$};
+            \draw[->] (0, -0.2) -- (0, 2.6) node[above] {$\psi(v)$};
+            \draw[thick, blue!75!black, domain=0.25:3.5, samples=100] plot (\x, { 0.37*((\x)^(-1.3))*exp(0.9*\x) });
+            % Mínimo en x = 1.3/0.9 = 1.444, valor ~ 0.85
+            \draw[dashed, blue!70!black] (1.444, 0) node[below, font=\small] {$\lambda$} -- (1.444, 0.85);
+            \draw[dashed, blue!70!black] (-1.4, 0.85) -- (1.444, 0.85);
+            % Nivel phi(mu) ~ 1.44
+            \draw[dashed, blue!70!black] (-1.4, 1.44) -- (2.90, 1.44);
+            \draw[dashed, blue!70!black] (0.50, 0) -- (0.50, 1.44);
+            \draw[dashed, blue!70!black] (2.82, 0) -- (2.82, 1.44);
+            \node[below left, blue!70!black, font=\scriptsize] at (0.55, -0.05) {$v_-(\varphi(\mu))$};
+            \node[below right, blue!70!black, font=\scriptsize] at (2.75, -0.05) {$v_+(\varphi(\mu))$};
+            % Nivel intermedio xi ~ 1.15
+            \draw[dash dot, red!70!black] (-1.4, 1.15) -- (3.6, 1.15) node[right, font=\small] {$\xi$};
+            \draw[dash dot, red!70!black] (0.68, 0) -- (0.68, 1.15);
+            \draw[dash dot, red!70!black] (2.46, 0) -- (2.46, 1.15);
+            \node[below, red!70!black, font=\scriptsize] at (0.85, -0.35) {$v_-(\xi)$};
+            \node[below, red!70!black, font=\scriptsize] at (2.35, -0.35) {$v_+(\xi)$};
+        \end{scope}
+    \end{tikzpicture}
+    \end{center}
+\end{enumerate}
+
+Representando en el plano $(u, v)$ los puntos obtenidos para cada nivel $\xi \in [\psi(\lambda), \varphi(\mu)]$, resulta una curva cerrada simple alrededor del equilibrio $(\mu, \lambda)$:
+
+\begin{center}
+\begin{tikzpicture}[>=stealth, scale=1.1]
+    \draw[->] (-0.3, 0) -- (4.8, 0) node[right] {$u$};
+    \draw[->] (0, -0.3) -- (0, 3.8) node[above] {$v$};
+    \node[below left, teal, font=\small] at (0, 0) {$(0, 0)$};
+
+    % Ejes auxiliares en (mu, lambda)
+    \draw[dashed, teal] (2.2, 0) node[below, black, font=\small] {$\mu$} -- (2.2, 3.4);
+    \draw[dashed, teal] (0, 1.8) node[left, font=\small] {$\lambda$} -- (4.2, 1.8);
+
+    % Curva cerrada C_{(u_0, v_0)}
+    \draw[thick, blue!75!black] (0.9, 1.8)
+        .. controls (0.9, 2.55) and (1.5, 3.2) .. (2.2, 3.2)
+        .. controls (3.1, 3.2) and (3.9, 2.55) .. (3.9, 1.8)
+        .. controls (3.9, 1.15) and (3.1, 0.7) .. (2.2, 0.7)
+        .. controls (1.5, 0.7) and (0.9, 1.15) .. (0.9, 1.8);
+
+    % Cuatro puntos extremos
+    \fill[blue!75!black] (0.9, 1.8) circle (1.8pt) node[above left, font=\scriptsize] {$u_-(\psi(\lambda))$};
+    \fill[blue!75!black] (3.9, 1.8) circle (1.8pt) node[above right, font=\scriptsize] {$u_+(\psi(\lambda))$};
+    \fill[blue!75!black] (2.2, 3.2) circle (1.8pt) node[above right, font=\scriptsize] {$v_+(\varphi(\mu))$};
+    \fill[blue!75!black] (2.2, 0.7) circle (1.8pt) node[below right, font=\scriptsize] {$v_-(\varphi(\mu))$};
+
+    % Cuatro puntos intermedios para el nivel xi
+    \fill[gray!80!black] (1.35, 2.8) circle (1.5pt) node[above left, font=\scriptsize] {$(u_-(\xi), v_+(\xi))$};
+    \fill[gray!80!black] (3.35, 2.8) circle (1.5pt) node[above right, font=\scriptsize] {$(u_+(\xi), v_+(\xi))$};
+    \fill[gray!80!black] (1.35, 0.98) circle (1.5pt) node[below left, font=\scriptsize] {$(u_-(\xi), v_-(\xi))$};
+    \fill[gray!80!black] (3.35, 0.98) circle (1.5pt) node[below right, font=\scriptsize] {$(u_+(\xi), v_-(\xi))$};
+
+    % Flechas sobre ejes
+    \draw[->, thick, teal] (1.4, 0) -- (1.6, 0);
+    \draw[->, thick, teal] (0, 1.1) -- (0, 0.9);
+\end{tikzpicture}
+\end{center}
+
+Al tratarse de curvas cerradas de Jordan sin equilibrios, la Propiedad 3 garantiza que toda trayectoria que parte de $u_0, v_0 > 0$ (salvo el propio equilibrio $(\mu, \lambda)$) es una \textbf{órbita periódica}. En consecuencia, el diagrama de fases completo en el primer cuadrante consta de una familia de órbitas cerradas anidadas en torno al centro $(\mu, \lambda)$ recorridas en sentido antihorario:
+
+\begin{center}
+\begin{tikzpicture}[>=stealth, scale=1.1]
+    \draw[->] (-0.3, 0) -- (4.5, 0) node[right] {$u$};
+    \draw[->] (0, -0.3) -- (0, 3.6) node[above] {$v$};
+    \fill[teal] (1.7, 1.45) circle (1.8pt) node[right, font=\small] {$(\mu, \lambda)$};
+
+    % Ejes
+    \draw[->, thick, teal] (1.2, 0) -- (1.6, 0);
+    \draw[->, thick, teal] (0, 1.4) -- (0, 1.0);
+
+    % Tres órbitas cerradas anidadas (sentido antihorario)
+    \draw[thick, teal!90!black] (1.2, 1.45)
+        .. controls (1.2, 1.9) and (1.45, 2.15) .. (1.7, 2.15)
+        .. controls (2.1, 2.15) and (2.4, 1.8) .. (2.4, 1.45)
+        .. controls (2.4, 1.15) and (2.1, 0.95) .. (1.7, 0.95)
+        .. controls (1.45, 0.95) and (1.2, 1.15) .. (1.2, 1.45);
+    \draw[->, thick, teal!90!black] (1.2, 1.5) -- (1.2, 1.35);
+
+    \draw[thick, teal!80!black] (0.75, 1.45)
+        .. controls (0.75, 2.3) and (1.2, 2.65) .. (1.7, 2.65)
+        .. controls (2.45, 2.65) and (3.0, 2.05) .. (3.0, 1.45)
+        .. controls (3.0, 0.95) and (2.45, 0.65) .. (1.7, 0.65)
+        .. controls (1.2, 0.65) and (0.75, 0.95) .. (0.75, 1.45);
+    \draw[->, thick, teal!80!black] (0.75, 1.5) -- (0.75, 1.35);
+
+    \draw[thick, teal!70!black] (0.35, 1.45)
+        .. controls (0.35, 2.7) and (0.9, 3.2) .. (1.7, 3.2)
+        .. controls (2.9, 3.2) and (3.65, 2.3) .. (3.65, 1.45)
+        .. controls (3.65, 0.75) and (2.9, 0.35) .. (1.7, 0.35)
+        .. controls (0.9, 0.35) and (0.35, 0.75) .. (0.35, 1.45);
+    \draw[->, thick, teal!70!black] (0.35, 1.55) -- (0.35, 1.35);
+    \draw[->, thick, teal!70!black] (1.6, 0.35) -- (1.8, 0.35);
+\end{tikzpicture}
+\end{center}
+
+\begin{observación}
+    Las soluciones de este modelo son periódicas y sus períodos son estrictamente crecientes conforme las órbitas se alejan del equilibrio $(\mu, \lambda)$ (hecho que se demostró en 1971, décadas después de formularse el modelo en 1925--1926).
+\end{observación}
+
+\subsubsection{Modelo de competición de Lotka-Volterra}
+
+Consideremos ahora el modelo de competición entre dos especies, ya reescalado de forma análoga al modelo presa-depredador:
+\[
+    \begin{cases}
+        u' = \lambda u - u v = (\lambda - v) u \\
+        v' = \mu v - u v = (\mu - u) v \\
+        u(0) = u_0 > 0, \qquad v(0) = v_0 > 0,
+    \end{cases}
+\]
+con $\lambda, \mu > 0$, cuya solución maximal denotamos por $(I, u, v)$, donde $I = (T_{\min}, T_{\max})$.
+
+Al estudiar el signo de $u'$ y $v'$ respecto de las rectas $u = \mu$ y $v = \lambda$, el campo de direcciones sugiere un comportamiento tipo silla alrededor de $(\mu, \lambda)$, aunque de nuevo no permite determinar por sí solo la geometría exacta de todas las trayectorias:
+
+\begin{center}
+\begin{tikzpicture}[>=stealth, scale=1.05]
+    \draw[->] (-0.3, 0) -- (4.2, 0) node[right] {$u$};
+    \draw[->] (0, -0.3) -- (0, 3.2) node[above] {$v$};
+    \node[below left, blue!70!black, font=\small] at (0, 0) {$(0, 0)$};
+    \draw[dashed, blue!70!black] (2.0, 0) node[below, font=\small] {$\mu$} -- (2.0, 2.9);
+    \draw[dashed, blue!70!black] (0, 1.6) node[left, font=\small] {$\lambda$} -- (3.8, 1.6);
+    \fill[blue!70!black] (2.0, 1.6) circle (1.8pt);
+
+    % Ejes
+    \draw[->, thick, teal] (1.0, 0) -- (1.4, 0);
+    \draw[->, thick, teal] (0, 1.0) -- (0, 1.4);
+
+    % Campo de direcciones en los 4 sectores
+    \draw[->, thick, teal] (0.7, 0.6) -- (1.3, 1.1);
+    \draw[->, thick, teal] (2.6, 1.1) -- (3.3, 0.6);
+    \draw[->, thick, teal] (3.3, 2.5) -- (2.6, 2.0);
+    \draw[->, thick, teal] (1.3, 2.0) -- (0.7, 2.5);
+\end{tikzpicture}
+\end{center}
+
+\paragraph{Cálculo de las curvas integrales.}
+Aplicamos nuevamente productos cruzados entre ambas ecuaciones del sistema para $t \in I$:
+\[
+    u'(t)\bigl[\mu v(t) - u(t) v(t)\bigr] = v'(t)\bigl[\lambda u(t) - u(t) v(t)\bigr].
+\]
+Dividiendo por $u(t)v(t) > 0$:
+\[
+    \mu \frac{u'(t)}{u(t)} - u'(t) = \lambda \frac{v'(t)}{v(t)} - v'(t)
+    \implies
+    \bigl(\mu \log u(t) - u(t) - \lambda \log v(t) + v(t)\bigr)' = 0 \qquad \forall t \in I = (T_{\min}, T_{\max}).
+\]
+Integrando desde $0$ hasta $t$:
+\[
+    \mu \log u(t) - u(t) - \lambda \log v(t) + v(t) = \mu \log u_0 - u_0 - \lambda \log v_0 + v_0,
+\]
+lo que se reescribe como:
+\[
+    \log \left(\frac{u(t)}{u_0}\right)^\mu - \bigl(u(t) - u_0\bigr) = \log \left(\frac{v(t)}{v_0}\right)^\lambda - \bigl(v(t) - v_0\bigr).
+\]
+Tomando exponenciales, la cantidad conservada a lo largo de la trayectoria es:
+\[
+    \left(\frac{u(t)}{u_0}\right)^\mu e^{-(u(t) - u_0)} = \left(\frac{v(t)}{v_0}\right)^\lambda e^{-(v(t) - v_0)} \qquad \forall t \in I = (T_{\min}, T_{\max}).
+\]
+Por consiguiente, la curva integral es:
+\[
+    C_{(u_0, v_0)} = \left\{ (u, v) \in \mathbb{R}_+^2 : \underbrace{\left(\frac{u}{u_0}\right)^\mu e^{-(u - u_0)}}_{\varphi(u)} = \underbrace{\left(\frac{v}{v_0}\right)^\lambda e^{-(v - v_0)}}_{\psi(v)} \right\}.
+\]
+
+En este caso, tanto $\varphi(u)$ como $\psi(v)$ tienen la misma forma acampanada sobre $(0, +\infty)$, anulándose en $0$ y en $+\infty$ y alcanzando un único máximo global en $u = \mu$ y $v = \lambda$, respectivamente. En particular, consideremos el caso crítico $\varphi(\mu) = \psi(\lambda)$, para el cual $(\mu, \lambda) \in C_{(u_0, v_0)}$:
+
+\begin{center}
+\begin{tikzpicture}[>=stealth, scale=0.95]
+    \begin{scope}[shift={(-3.0, 0)}]
+        \draw[->] (-0.2, 0) -- (3.8, 0) node[right] {$u$};
+        \draw[->] (0, -0.2) -- (0, 2.4) node[above] {$\varphi(u)$};
+        \draw[thick, teal!80!black, domain=0:3.5, samples=100] plot (\x, { 3.8*(\x^1.6)*exp(-1.15*\x) });
+        \draw[dashed, blue!70!black] (1.391, 0) node[below, font=\small] {$\mu$} -- (1.391, 1.30);
+        \draw[dashed, blue!70!black] (0, 1.30) node[left, font=\small] {$\varphi(\mu)$} -- (3.8, 1.30);
+        \draw[dash dot, red!70!black] (0, 0.90) node[left, font=\small] {$\xi$} -- (3.8, 0.90);
+        \draw[dash dot, red!70!black] (0.66, 0) -- (0.66, 0.90);
+        \draw[dash dot, red!70!black] (2.40, 0) -- (2.40, 0.90);
+        \node[below, red!70!black, font=\scriptsize] at (0.66, -0.05) {$u_-(\xi)$};
+        \node[below, red!70!black, font=\scriptsize] at (2.40, -0.05) {$u_+(\xi)$};
+    \end{scope}
+    \begin{scope}[shift={(2.0, 0)}]
+        \draw[->] (-0.2, 0) -- (3.8, 0) node[right] {$v$};
+        \draw[->] (0, -0.2) -- (0, 2.4) node[above] {$\psi(v)$};
+        \draw[thick, teal!80!black, domain=0:3.5, samples=100] plot (\x, { 3.8*(\x^1.6)*exp(-1.15*\x) });
+        \draw[dashed, blue!70!black] (1.391, 0) node[below, font=\small] {$\lambda$} -- (1.391, 1.30);
+        \draw[dashed, blue!70!black] (-1.2, 1.30) -- (1.391, 1.30) node[right, font=\small] {$\psi(\lambda)$};
+        \draw[dash dot, red!70!black] (-1.2, 0.90) -- (3.6, 0.90);
+        \draw[dash dot, red!70!black] (0.66, 0) -- (0.66, 0.90);
+        \draw[dash dot, red!70!black] (2.40, 0) -- (2.40, 0.90);
+        \node[below, red!70!black, font=\scriptsize] at (0.66, -0.05) {$v_-(\xi)$};
+        \node[below, red!70!black, font=\scriptsize] at (2.40, -0.05) {$v_+(\xi)$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+Al representar los puntos $(u_\pm(\xi), v_\pm(\xi))$ para $\xi \in (0, \varphi(\mu))$ cuando $(\mu, \lambda) \in C_{(u_0, v_0)}$, se obtienen dos ramas que se cruzan transversalmente en el punto de silla $(\mu, \lambda)$:
+
+\begin{center}
+\begin{tikzpicture}[>=stealth, scale=1.05]
+    \draw[->] (-0.3, 0) -- (4.5, 0) node[right] {$u$};
+    \draw[->] (0, -0.3) -- (0, 3.4) node[above] {$v$};
+    \draw[dashed, blue!70!black] (2.0, 0) node[below, font=\small] {$\mu$} -- (2.0, 3.0);
+    \draw[dashed, blue!70!black] (0, 1.6) node[left, font=\small] {$\lambda$} -- (4.0, 1.6);
+
+    % Separatriz creciente desde (0,0) pasando por (mu, lambda)
+    \draw[thick, teal!85!black] (0, 0) .. controls (1.0, 0.9) and (1.5, 1.25) .. (2.0, 1.6)
+        .. controls (2.6, 2.05) and (3.2, 2.45) .. (4.0, 2.95);
+
+    % Separatriz decreciente pasando por (mu, lambda)
+    \draw[thick, teal!85!black] (0.35, 3.1) .. controls (0.9, 2.3) and (1.45, 1.9) .. (2.0, 1.6)
+        .. controls (2.6, 1.25) and (3.3, 0.8) .. (4.2, 0.35);
+
+    \fill[blue!70!black] (2.0, 1.6) circle (2pt);
+\end{tikzpicture}
+\end{center}
+
+\begin{observación}[Ejercicio propuesto: modelo simbiótico]
+    Como ejercicio, tomar el modelo simbiótico y realizar el mismo análisis de equilibrio, campo de direcciones e integral primera:
+    \[
+        \begin{cases}
+            u' = -\lambda u + u v \\
+            v' = -\mu v + u v
+        \end{cases}
+        \qquad \lambda, \mu > 0.
+    \]
+\end{observación}
