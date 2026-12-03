@@ -1417,3 +1417,500 @@ Al representar los puntos $(u_\pm(\xi), v_\pm(\xi))$ para $\xi \in (0, \varphi(\
         \qquad \lambda, \mu > 0.
     \]
 \end{observación}
+
+\paragraph{Continuación del análisis de las curvas integrales del modelo de competición.}
+Retomamos el modelo de competición de Lotka-Volterra en el primer cuadrante abierto ($u_0, v_0 > 0$):
+\[
+    \begin{cases}
+        u' = \lambda u - u v = (\lambda - v) u \\
+        v' = \mu v - u v = (\mu - u) v \\
+        u(0) = u_0 > 0, \qquad v(0) = v_0 > 0,
+    \end{cases}
+\]
+donde ya vimos que las curvas integrales $C_{(u_0, v_0)} = \{ (u, v) \in \mathbb{R}_+^2 : \varphi(u) = \psi(v) \}$ vienen determinadas por las funciones acampanadas $\varphi(u) = \left(\frac{u}{u_0}\right)^\mu e^{-(u - u_0)}$ y $\psi(v) = \left(\frac{v}{v_0}\right)^\lambda e^{-(v - v_0)}$.
+
+\begin{itemize}
+    \item \textbf{Caso 1 ($\varphi(\mu) = \psi(\lambda)$):} Ya sabemos que $(\mu, \lambda) \in C_{(u_0, v_0)}$ y que para cada nivel $\xi \in (0, \varphi(\mu))$ obtenemos cuatro puntos $(u_\pm(\xi), v_\pm(\xi))$. Analizando el signo de $u' = (\lambda - v)u$ y $v' = (\mu - u)v$ en los cuatro sectores en torno a $(\mu, \lambda)$ y sobre los semiejes ($u' = \lambda u > 0$ si $v = 0$, $v' = \mu v > 0$ si $u = 0$), completamos el retrato de las dos separatrices con su sentido de recorrido: la separatriz creciente entra hacia el equilibrio $(\mu, \lambda)$ tanto desde $(0,0)$ como desde $(+\infty, +\infty)$, mientras que la separatriz decreciente sale de $(\mu, \lambda)$ hacia ambos extremos.
+
+    \begin{center}
+    \begin{tikzpicture}[>=stealth, scale=1.05]
+        \draw[->] (-0.3, 0) -- (4.8, 0) node[right] {$u$};
+        \draw[->] (0, -0.3) -- (0, 3.8) node[above] {$v$};
+        \node[below left, font=\small] at (0, 0) {$(0, 0)$};
+
+        % Ejes auxiliares en (mu, lambda)
+        \draw[dashed, blue!70!black] (2.2, 0) node[below, font=\small] {$\mu$} -- (2.2, 3.4);
+        \draw[dashed, blue!70!black] (0, 1.8) node[left, font=\small] {$\lambda$} -- (4.3, 1.8);
+
+        % Flechas sobre los ejes coordenados
+        \draw[->, thick, teal] (1.0, 0) -- (1.4, 0);
+        \draw[->, thick, teal] (0, 0.8) -- (0, 1.2);
+
+        % Separatriz creciente: entra hacia (mu, lambda)
+        \draw[thick, teal!85!black] (0, 0) .. controls (1.1, 0.85) and (1.6, 1.25) .. (2.2, 1.8);
+        \draw[->, thick, teal!85!black] (0.95, 0.72) -- (1.25, 0.96);
+        \draw[thick, teal!85!black] (4.0, 3.4) .. controls (3.3, 2.75) and (2.75, 2.25) .. (2.2, 1.8);
+        \draw[->, thick, teal!85!black] (3.35, 2.8) -- (3.05, 2.53);
+
+        % Separatriz decreciente: sale de (mu, lambda)
+        \draw[thick, teal!85!black] (2.2, 1.8) .. controls (1.6, 2.25) and (1.1, 2.7) .. (0.65, 3.45);
+        \draw[->, thick, teal!85!black] (1.4, 2.43) -- (1.12, 2.73);
+        \draw[thick, teal!85!black] (2.2, 1.8) .. controls (2.8, 1.35) and (3.5, 0.95) .. (4.3, 0.65);
+        \draw[->, thick, teal!85!black] (3.1, 1.18) -- (3.45, 0.98);
+
+        % Puntos destacados
+        \fill[blue!70!black] (2.2, 1.8) circle (2pt) node[above right, font=\small] {$(\mu, \lambda)$};
+        \fill[black] (1.1, 0.85) circle (1.6pt) node[below right, font=\scriptsize] {$(u_-, v_-)$};
+        \fill[black] (3.2, 2.67) circle (1.6pt) node[right, font=\scriptsize] {$(u_+, v_+)$};
+        \fill[black] (1.25, 2.6) circle (1.6pt) node[left, font=\scriptsize] {$(u_-, v_+)$};
+        \fill[black] (3.3, 1.07) circle (1.6pt) node[above right, font=\scriptsize] {$(u_+, v_-)$};
+    \end{tikzpicture}
+    \end{center}
+
+    \item \textbf{Caso 2 ($\varphi(\mu) > \psi(\lambda)$):} En esta situación el máximo de $\varphi$ supera estrictamente al máximo de $\psi$, de modo que la ecuación $\varphi(u) = \psi(v)$ únicamente admite soluciones para alturas $\xi \in (0, \psi(\lambda)]$. En el nivel crítico $\xi = \psi(\lambda)$, la única ordenada es $v = \lambda$, mientras que $\varphi(u) = \psi(\lambda)$ posee dos abscisas $u_-(\lambda) < \mu < u_+(\lambda)$ (abreviando $u_\pm(\lambda) := u_\pm(\psi(\lambda))$). Para cada altura $\xi \in (0, \psi(\lambda))$, se obtienen cuatro puntos $(u_\pm, v_\pm)$ con $\varphi(u_\pm) = \psi(v_\pm) = \xi$ que satisfacen $0 < u_- < u_-(\lambda) < \mu < u_+(\lambda) < u_+$ y $0 < v_- < \lambda < v_+$.
+
+    \begin{center}
+    \begin{tikzpicture}[>=stealth, scale=0.95]
+        \begin{scope}[shift={(-3.2, 0)}]
+            \draw[->] (-0.2, 0) -- (4.0, 0) node[right] {$u$};
+            \draw[->] (0, -0.2) -- (0, 2.4) node[above] {$\varphi(u)$};
+            \draw[thick, teal!80!black, domain=0:3.7, samples=100] plot (\x, { 3.8*(\x^1.6)*exp(-1.1*\x) });
+            % Máximo en x = 1.4545, valor ~ 1.396
+            \draw[dashed, blue!70!black] (1.4545, 0) node[below, font=\small] {$\mu$} -- (1.4545, 1.396);
+            \draw[dashed, gray] (0, 1.396) -- (3.9, 1.396);
+            % Nivel psi(lambda) ~ 0.955 -> cortes en ~0.67 y ~2.68
+            \draw[dashed, blue!70!black] (0, 0.955) -- (4.1, 0.955);
+            \draw[dashed, blue!70!black] (0.67, 0) -- (0.67, 0.955);
+            \draw[dashed, blue!70!black] (2.68, 0) -- (2.68, 0.955);
+            \node[below, blue!70!black, font=\scriptsize] at (0.82, -0.28) {$u_-(\lambda)$};
+            \node[below, blue!70!black, font=\scriptsize] at (2.55, -0.28) {$u_+(\lambda)$};
+            % Nivel intermedio xi = 0.60 -> cortes en ~0.46 y ~3.18
+            \draw[dash dot, red!70!black] (0, 0.60) -- (4.1, 0.60);
+            \draw[dash dot, red!70!black] (0.46, 0) -- (0.46, 0.60);
+            \draw[dash dot, red!70!black] (3.18, 0) -- (3.18, 0.60);
+            \node[below, red!70!black, font=\scriptsize] at (0.36, -0.02) {$u_-$};
+            \node[below, red!70!black, font=\scriptsize] at (3.25, -0.02) {$u_+$};
+        \end{scope}
+        \begin{scope}[shift={(2.2, 0)}]
+            \draw[->] (-0.2, 0) -- (4.0, 0) node[right] {$v$};
+            \draw[->] (0, -0.2) -- (0, 2.4) node[above] {$\psi(v)$};
+            \draw[thick, teal!80!black, domain=0:3.7, samples=100] plot (\x, { 2.6*(\x^1.6)*exp(-1.1*\x) });
+            % Máximo en x = 1.4545, valor ~ 0.955
+            \draw[dashed, gray] (-1.3, 1.396) -- (3.7, 1.396);
+            \draw[dashed, blue!70!black] (-1.3, 0.955) -- (1.4545, 0.955);
+            \draw[dashed, blue!70!black] (1.4545, 0) node[below, font=\small] {$\lambda$} -- (1.4545, 0.955);
+            \fill[blue!70!black] (1.4545, 0.955) circle (1.6pt);
+            % Nivel intermedio xi = 0.60 -> cortes en ~0.64 y ~2.74
+            \draw[dash dot, red!70!black] (-1.3, 0.60) -- (3.7, 0.60) node[right, font=\small] {$\xi$};
+            \draw[dash dot, red!70!black] (0.64, 0) -- (0.64, 0.60);
+            \draw[dash dot, red!70!black] (2.74, 0) -- (2.74, 0.60);
+            \node[below, red!70!black, font=\scriptsize] at (0.64, -0.02) {$v_-$};
+            \node[below, red!70!black, font=\scriptsize] at (2.74, -0.02) {$v_+$};
+        \end{scope}
+    \end{tikzpicture}
+    \end{center}
+
+    En consecuencia, la curva integral $C_{(u_0, v_0)}$ se descompone en \textbf{dos ramas disjuntas} situadas respectivamente a la izquierda y a la derecha de la recta $u = \mu$:
+    \begin{itemize}
+        \item \textbf{Rama izquierda ($u \le u_-(\lambda) < \mu$):} pasa por $(u_-, v_-)$, alcanza un punto de retorno con tangente vertical en $(u_-(\lambda), \lambda)$ (donde $u' = 0$ y $v' = (\mu - u_-(\lambda))\lambda > 0$) y asciende hacia $(u_-, v_+)$.
+        \item \textbf{Rama derecha ($u \ge u_+(\lambda) > \mu$):} desciende desde $(u_+, v_+)$, alcanza su punto de retorno con tangente vertical en $(u_+(\lambda), \lambda)$ (donde $u' = 0$ y $v' = (\mu - u_+(\lambda))\lambda < 0$) y se dirige hacia $(u_+, v_-)$.
+    \end{itemize}
+
+    \begin{center}
+    \begin{tikzpicture}[>=stealth, scale=1.05]
+        \draw[->] (-0.3, 0) -- (4.8, 0) node[right] {$u$};
+        \draw[->] (0, -0.3) -- (0, 3.6) node[above] {$v$};
+        \node[below left, font=\small] at (0, 0) {$(0, 0)$};
+
+        % Ejes auxiliares en (mu, lambda)
+        \draw[dashed, blue!70!black] (2.2, 0) node[below, font=\small] {$\mu$} -- (2.2, 3.3);
+        \draw[dashed, blue!70!black] (0, 1.7) node[left, font=\small] {$\lambda$} -- (4.4, 1.7);
+        \fill[blue!70!black] (2.2, 1.7) circle (1.8pt) node[above right, font=\small] {$(\mu, \lambda)$};
+
+        % Flechas sobre los ejes coordenados
+        \draw[->, thick, teal] (1.0, 0) -- (1.4, 0);
+        \draw[->, thick, teal] (0, 0.8) -- (0, 1.2);
+
+        % Rama izquierda (sube)
+        \draw[thick, teal!85!black] (0.55, 0.35) .. controls (1.05, 0.85) and (1.35, 1.25) .. (1.35, 1.7)
+            .. controls (1.35, 2.2) and (1.0, 2.65) .. (0.45, 3.25);
+        \draw[->, thick, teal!85!black] (0.98, 0.82) -- (1.18, 1.10);
+        \draw[->, thick, teal!85!black] (1.16, 2.35) -- (0.94, 2.65);
+
+        \fill[black] (1.35, 1.7) circle (1.6pt) node[right, font=\scriptsize] {$(u_-(\lambda), \lambda)$};
+        \fill[black] (0.92, 0.75) circle (1.6pt) node[right, font=\scriptsize] {$(u_-, v_-)$};
+        \fill[black] (0.85, 2.78) circle (1.6pt) node[right, font=\scriptsize] {$(u_-, v_+)$};
+
+        % Rama derecha (baja)
+        \draw[thick, teal!85!black] (3.95, 3.25) .. controls (3.45, 2.65) and (3.15, 2.2) .. (3.15, 1.7)
+            .. controls (3.15, 1.25) and (3.5, 0.85) .. (4.05, 0.35);
+        \draw[->, thick, teal!85!black] (3.58, 2.75) -- (3.38, 2.40);
+        \draw[->, thick, teal!85!black] (3.35, 1.10) -- (3.58, 0.82);
+
+        \fill[black] (3.15, 1.7) circle (1.6pt) node[right, font=\scriptsize] {$(u_+(\lambda), \lambda)$};
+        \fill[black] (3.62, 2.82) circle (1.6pt) node[right, font=\scriptsize] {$(u_+, v_+)$};
+        \fill[black] (3.64, 0.75) circle (1.6pt) node[right, font=\scriptsize] {$(u_+, v_-)$};
+    \end{tikzpicture}
+    \end{center}
+
+    \item \textbf{Caso 3 ($\varphi(\mu) < \psi(\lambda)$):} En el caso dual, el máximo de $\psi$ es estrictamente mayor que el de $\varphi$, por lo que la igualdad $\varphi(u) = \psi(v)$ solo se alcanza para niveles $\xi \in (0, \varphi(\mu)]$. En el nivel crítico $\xi = \varphi(\mu)$, la única abscisa es $u = \mu$ y existen dos ordenadas $v_-(\mu) < \lambda < v_+(\mu)$ (abreviando $v_\pm(\mu) := v_\pm(\varphi(\mu))$). Para cualquier altura $\xi \in (0, \varphi(\mu))$, se obtienen los cuatro puntos $(u_\pm, v_\pm)$ con $0 < u_- < \mu < u_+$ y $0 < v_- < v_-(\mu) < \lambda < v_+(\mu) < v_+$.
+
+    \begin{center}
+    \begin{tikzpicture}[>=stealth, scale=0.95]
+        \begin{scope}[shift={(-3.2, 0)}]
+            \draw[->] (-0.2, 0) -- (4.0, 0) node[right] {$u$};
+            \draw[->] (0, -0.2) -- (0, 2.4) node[above] {$\varphi(u)$};
+            \draw[thick, teal!80!black, domain=0:3.7, samples=100] plot (\x, { 2.6*(\x^1.6)*exp(-1.1*\x) });
+            % Máximo en x = 1.4545, valor ~ 0.955
+            \draw[dashed, blue!70!black] (1.4545, 0) node[below, font=\small] {$\mu$} -- (1.4545, 0.955);
+            \draw[dashed, blue!70!black] (1.4545, 0.955) -- (4.1, 0.955);
+            \fill[blue!70!black] (1.4545, 0.955) circle (1.6pt);
+            % Nivel intermedio xi = 0.60 -> cortes en ~0.64 y ~2.74
+            \draw[dash dot, red!70!black] (0, 0.60) -- (4.1, 0.60);
+            \draw[dash dot, red!70!black] (0.64, 0) -- (0.64, 0.60);
+            \draw[dash dot, red!70!black] (2.74, 0) -- (2.74, 0.60);
+            \node[below, red!70!black, font=\scriptsize] at (0.64, -0.02) {$u_-$};
+            \node[below, red!70!black, font=\scriptsize] at (2.74, -0.02) {$u_+$};
+        \end{scope}
+        \begin{scope}[shift={(2.2, 0)}]
+            \draw[->] (-0.2, 0) -- (4.0, 0) node[right] {$v$};
+            \draw[->] (0, -0.2) -- (0, 2.4) node[above] {$\psi(v)$};
+            \draw[thick, teal!80!black, domain=0:3.7, samples=100] plot (\x, { 3.8*(\x^1.6)*exp(-1.1*\x) });
+            % Máximo en x = 1.4545, valor ~ 1.396
+            \draw[dashed, blue!70!black] (1.4545, 0) node[below, font=\small] {$\lambda$} -- (1.4545, 1.396);
+            % Nivel phi(mu) ~ 0.955 -> cortes en ~0.67 y ~2.68
+            \draw[dashed, blue!70!black] (-1.3, 0.955) -- (3.8, 0.955);
+            \draw[dashed, blue!70!black] (0.67, 0) -- (0.67, 0.955);
+            \draw[dashed, blue!70!black] (2.68, 0) -- (2.68, 0.955);
+            \node[below, blue!70!black, font=\scriptsize] at (0.85, -0.28) {$v_-(\mu)$};
+            \node[below, blue!70!black, font=\scriptsize] at (2.52, -0.28) {$v_+(\mu)$};
+            % Nivel intermedio xi = 0.60 -> cortes en ~0.46 y ~3.18
+            \draw[dash dot, red!70!black] (-1.3, 0.60) -- (3.8, 0.60) node[right, font=\small] {$\xi$};
+            \draw[dash dot, red!70!black] (0.46, 0) -- (0.46, 0.60);
+            \draw[dash dot, red!70!black] (3.18, 0) -- (3.18, 0.60);
+            \node[below, red!70!black, font=\scriptsize] at (0.36, -0.02) {$v_-$};
+            \node[below, red!70!black, font=\scriptsize] at (3.25, -0.02) {$v_+$};
+        \end{scope}
+    \end{tikzpicture}
+    \end{center}
+
+    Aquí $C_{(u_0, v_0)}$ se divide en \textbf{dos ramas disjuntas} situadas por encima y por debajo de la recta $v = \lambda$:
+    \begin{itemize}
+        \item \textbf{Rama superior ($v \ge v_+(\mu) > \lambda$):} discurre de derecha a izquierda (pues $u' = (\lambda - v)u < 0$), pasando por $(u_+, v_+)$, alcanzando un mínimo con tangente horizontal en $(\mu, v_+(\mu))$ (donde $v' = 0$ y $u' < 0$) y continuando hacia $(u_-, v_+)$.
+        \item \textbf{Rama inferior ($v \le v_-(\mu) < \lambda$):} discurre de izquierda a derecha (pues $u' = (\lambda - v)u > 0$), pasando por $(u_-, v_-)$, alcanzando un máximo con tangente horizontal en $(\mu, v_-(\mu))$ y continuando hacia $(u_+, v_-)$.
+    \end{itemize}
+
+    \begin{center}
+    \begin{tikzpicture}[>=stealth, scale=1.05]
+        \draw[->] (-0.3, 0) -- (4.8, 0) node[right] {$u$};
+        \draw[->] (0, -0.3) -- (0, 3.6) node[above] {$v$};
+        \node[below left, font=\small] at (0, 0) {$(0, 0)$};
+
+        % Ejes auxiliares en (mu, lambda)
+        \draw[dashed, blue!70!black] (2.2, 0) node[below, font=\small] {$\mu$} -- (2.2, 3.3);
+        \draw[dashed, blue!70!black] (0, 1.7) node[left, font=\small] {$\lambda$} -- (4.4, 1.7);
+        \fill[blue!70!black] (2.2, 1.7) circle (1.8pt);
+
+        % Flechas sobre los ejes coordenados
+        \draw[->, thick, teal] (1.0, 0) -- (1.4, 0);
+        \draw[->, thick, teal] (0, 0.8) -- (0, 1.2);
+
+        % Rama superior (de derecha a izquierda)
+        \draw[thick, teal!85!black] (4.1, 3.3) .. controls (3.4, 2.55) and (2.8, 2.2) .. (2.2, 2.2)
+            .. controls (1.6, 2.2) and (1.0, 2.55) .. (0.4, 3.3);
+        \draw[->, thick, teal!85!black] (3.3, 2.48) -- (2.95, 2.31);
+        \draw[->, thick, teal!85!black] (1.45, 2.31) -- (1.1, 2.53);
+
+        \fill[black] (2.2, 2.2) circle (1.6pt);
+        \fill[black] (0.78, 2.86) circle (1.6pt) node[below left, font=\scriptsize] {$(u_-, v_+)$};
+        \fill[black] (3.72, 2.88) circle (1.6pt) node[below right, font=\scriptsize] {$(u_+, v_+)$};
+
+        % Rama inferior (de izquierda a derecha)
+        \draw[thick, teal!85!black] (0.35, 0.25) .. controls (1.0, 0.85) and (1.6, 1.2) .. (2.2, 1.2)
+            .. controls (2.8, 1.2) and (3.5, 0.85) .. (4.25, 0.25);
+        \draw[->, thick, teal!85!black] (1.1, 0.92) -- (1.45, 1.09);
+        \draw[->, thick, teal!85!black] (3.0, 1.07) -- (3.35, 0.88);
+
+        \fill[black] (2.2, 1.2) circle (1.6pt);
+        \fill[black] (0.82, 0.68) circle (1.6pt) node[below right, font=\scriptsize] {$(u_-, v_-)$};
+        \fill[black] (3.65, 0.70) circle (1.6pt) node[above right, font=\scriptsize] {$(u_+, v_-)$};
+    \end{tikzpicture}
+    \end{center}
+\end{itemize}
+
+\paragraph{Diagrama de fases completo y linealización.}
+Al superponer las trayectorias obtenidas en los tres casos anteriores, queda determinado el retrato de fases completo del modelo de competición en el primer cuadrante. Se aprecia claramente que el estado de coexistencia $(\mu, \lambda)$ actúa como un \textbf{punto de silla} que organiza las cuencas de atracción hacia las rectas de extinción de cada especie (los semiejes coordenados):
+
+\begin{center}
+\begin{tikzpicture}[>=stealth, scale=1.1]
+    \draw[->] (-0.3, 0) -- (5.0, 0) node[right] {$u$};
+    \draw[->] (0, -0.3) -- (0, 4.0) node[above] {$v$};
+    \node[below left, font=\small] at (0, 0) {$(0, 0)$};
+
+    % Ejes auxiliares en (mu, lambda)
+    \draw[dashed, blue!70!black] (2.2, 0) node[below, font=\small] {$\mu$} -- (2.2, 3.7);
+    \draw[dashed, blue!70!black] (0, 1.8) node[left, font=\small] {$\lambda$} -- (4.6, 1.8);
+
+    % Flechas sobre los ejes coordenados
+    \draw[->, thick, teal] (0.9, 0) -- (1.3, 0);
+    \draw[->, thick, teal] (3.3, 0) -- (3.7, 0);
+    \draw[->, thick, teal] (0, 0.8) -- (0, 1.2);
+    \draw[->, thick, teal] (0, 2.7) -- (0, 3.1);
+
+    % Separatrices (Caso 1)
+    \draw[thick, red!75!black] (0, 0) .. controls (1.1, 0.85) and (1.6, 1.25) .. (2.2, 1.8);
+    \draw[->, thick, red!75!black] (1.0, 0.76) -- (1.25, 0.96);
+    \draw[thick, red!75!black] (4.1, 3.6) .. controls (3.3, 2.85) and (2.75, 2.3) .. (2.2, 1.8);
+    \draw[->, thick, red!75!black] (3.25, 2.8) -- (3.0, 2.55);
+
+    \draw[thick, red!75!black] (2.2, 1.8) .. controls (1.55, 2.3) and (1.0, 2.85) .. (0.45, 3.65);
+    \draw[->, thick, red!75!black] (1.35, 2.5) -- (1.05, 2.8);
+    \draw[thick, red!75!black] (2.2, 1.8) .. controls (2.85, 1.35) and (3.6, 0.85) .. (4.5, 0.45);
+    \draw[->, thick, red!75!black] (3.2, 1.15) -- (3.55, 0.93);
+
+    % Sector izquierdo (Caso 2 izquierda)
+    \draw[thick, blue!75!black] (0.15, 0.25) .. controls (0.7, 0.9) and (0.95, 1.3) .. (0.95, 1.8)
+        .. controls (0.95, 2.3) and (0.65, 2.8) .. (0.2, 3.55);
+    \draw[->, thick, blue!75!black] (0.72, 1.0) -- (0.88, 1.32);
+    \draw[->, thick, blue!75!black] (0.76, 2.5) -- (0.56, 2.85);
+
+    \draw[thick, blue!75!black] (0.25, 0.15) .. controls (1.1, 0.95) and (1.45, 1.35) .. (1.45, 1.8)
+        .. controls (1.45, 2.25) and (1.0, 2.75) .. (0.35, 3.6);
+    \draw[->, thick, blue!75!black] (1.28, 1.25) -- (1.42, 1.55);
+
+    % Sector derecho (Caso 2 derecha)
+    \draw[thick, blue!75!black] (4.35, 3.45) .. controls (3.5, 2.65) and (3.0, 2.25) .. (3.0, 1.8)
+        .. controls (3.0, 1.35) and (3.5, 0.85) .. (4.55, 0.30);
+    \draw[->, thick, blue!75!black] (3.35, 2.45) -- (3.12, 2.15);
+    \draw[->, thick, blue!75!black] (3.35, 1.15) -- (3.7, 0.84);
+
+    \draw[thick, blue!75!black] (4.55, 3.15) .. controls (3.9, 2.5) and (3.6, 2.15) .. (3.6, 1.8)
+        .. controls (3.6, 1.4) and (4.0, 0.9) .. (4.65, 0.55);
+    \draw[->, thick, blue!75!black] (3.72, 2.15) -- (3.62, 1.9);
+
+    % Sector superior (Caso 3 arriba)
+    \draw[thick, teal!85!black] (3.75, 3.65) .. controls (3.1, 2.8) and (2.65, 2.45) .. (2.2, 2.45)
+        .. controls (1.75, 2.45) and (1.25, 2.8) .. (0.7, 3.65);
+    \draw[->, thick, teal!85!black] (2.4, 2.46) -- (2.0, 2.46);
+
+    \draw[thick, teal!85!black] (3.4, 3.7) .. controls (2.9, 3.1) and (2.55, 2.9) .. (2.2, 2.9)
+        .. controls (1.85, 2.9) and (1.45, 3.1) .. (1.0, 3.7);
+    \draw[->, thick, teal!85!black] (2.4, 2.9) -- (2.0, 2.9);
+
+    % Sector inferior (Caso 3 abajo)
+    \draw[thick, teal!85!black] (0.35, 0.15) .. controls (1.15, 0.85) and (1.7, 1.25) .. (2.2, 1.25)
+        .. controls (2.7, 1.25) and (3.4, 0.85) .. (4.4, 0.2);
+    \draw[->, thick, teal!85!black] (2.0, 1.25) -- (2.4, 1.25);
+
+    \draw[thick, teal!85!black] (0.55, 0.1) .. controls (1.3, 0.55) and (1.75, 0.8) .. (2.2, 0.8)
+        .. controls (2.65, 0.8) and (3.3, 0.55) .. (4.25, 0.12);
+    \draw[->, thick, teal!85!black] (2.0, 0.8) -- (2.4, 0.8);
+
+    \fill[black] (2.2, 1.8) circle (2pt);
+    \node[right, font=\small] at (3.7, 2.3) {(punto de silla)};
+\end{tikzpicture}
+\end{center}
+
+Podemos confirmar analíticamente la naturaleza de punto de silla mediante la \textbf{linealización} del campo vectorial $f(u, v) = \bigl((\lambda - v)u, \, (\mu - u)v\bigr)$ en torno al equilibrio $(\mu, \lambda)$. Calculando la matriz jacobiana de $f$:
+\[
+    Df(u, v) =
+    \begin{pmatrix}
+        \lambda - v & -u \\
+        -v & \mu - u
+    \end{pmatrix}
+    \implies
+    Df(\mu, \lambda) =
+    \begin{pmatrix}
+        0 & -\mu \\
+        -\lambda & 0
+    \end{pmatrix}.
+\]
+El sistema linealizado asociado viene dado por
+\[
+    \begin{pmatrix} u \\ v \end{pmatrix}' = Df(\mu, \lambda) \begin{pmatrix} u \\ v \end{pmatrix}
+    = \begin{pmatrix} 0 & -\mu \\ -\lambda & 0 \end{pmatrix} \begin{pmatrix} u \\ v \end{pmatrix},
+\]
+cuyos autovalores se obtienen resolviendo la ecuación característica:
+\[
+    \begin{vmatrix}
+        -z & -\mu \\
+        -\lambda & -z
+    \end{vmatrix}
+    = 0
+    \implies z^2 - \lambda \mu = 0
+    \implies z = \pm \sqrt{\lambda \mu}.
+\]
+Dado que $\lambda, \mu > 0$, los dos autovalores son reales y de signo opuesto ($-\sqrt{\lambda\mu} < 0 < \sqrt{\lambda\mu}$), lo que confirma que $(\mu, \lambda)$ es un \textbf{punto de silla}.
+
+\subsubsection{Sistemas conservativos planos}
+
+Pasamos ahora al estudio de los sistemas conservativos unidimensionales de segundo orden. Consideremos la ecuación diferencial autónoma:
+\[
+    -u'' = f(u), \qquad \text{con } f \colon \mathbb{R} \to \mathbb{R} \text{ de clase } \mathcal{C}^1,
+\]
+sujeta a las condiciones iniciales $u(0) = u_0$ y $u'(0) = v_0$, cuya solución maximal en el plano de fases denotamos por $(I, u, v)$, con $I = (T_{\min}, T_{\max})$. Introduciendo la velocidad $v = u'$, reescribimos la ecuación como un sistema autónomo plano de primer orden:
+\[
+    \begin{cases}
+        u' = v, & u(0) = u_0 \\
+        v' = -f(u), & v(0) = v_0.
+    \end{cases}
+\]
+
+\paragraph{Conservación de la energía e integral primera.}
+Multiplicando la segunda ecuación $v'(t) = -f(u(t))$ por $u'(t) = v(t)$ obtenemos:
+\[
+    -u'(t) f(u(t)) = v(t) v'(t) \implies v(t) v'(t) + f(u(t)) u'(t) = 0 \qquad \forall t \in I.
+\]
+Aplicando la regla de la cadena a la composición $t \mapsto u(t) \mapsto \int_0^{u(t)} f(s) \, ds$, reconocemos en la identidad anterior la derivada temporal exacta:
+\[
+    \frac{d}{dt} \left\{ \frac{v^2(t)}{2} + \int_0^{u(t)} f(s) \, ds \right\} = 0 \qquad \forall t \in I.
+\]
+Por consiguiente, dicha cantidad permanece constante a lo largo de cada trayectoria e igual a su valor en $t = 0$:
+\[
+    \frac{v_0^2}{2} + \int_0^{u_0} f(s) \, ds
+    = \underbrace{\frac{v^2(t)}{2}}_{E_c(v)} + \underbrace{\int_0^{u(t)} f(s) \, ds}_{E_p(u) = \varphi(u)}
+    = E_T \qquad \forall t \in I,
+\]
+donde $E_c(v) = \frac{v^2}{2}$ representa la \textbf{energía cinética}, $E_p(u) = \varphi(u) = \int_0^u f(s) \, ds$ es la \textbf{energía potencial}, y $E_T$ es la \textbf{energía total} del sistema para el dato inicial $(u_0, v_0)$.
+
+Despejando $v(t)$ en función de $u(t)$:
+\[
+    v^2(t) = 2 \left( E_T - \int_0^{u(t)} f(s) \, ds \right)
+    \implies
+    v(t) = \pm \sqrt{2\bigl(E_T - \varphi(u(t))\bigr)}.
+\]
+Así conseguimos expresar $v$ explícitamente en función de $u$, quedando las curvas integrales determinadas por los conjuntos de nivel de la energía:
+\[
+    C_{(u_0, v_0)} = \left\{ (u, v) \in \mathbb{R}^2 : v = \pm \sqrt{2\bigl(E_T - \varphi(u)\bigr)} \right\}.
+\]
+
+\paragraph{Descripción cualitativa a partir de la energía potencial $\varphi$.}
+Para describir la geometría de las curvas integrales $C_{(u_0, v_0)}$, analizamos la gráfica de la función potencial $\varphi(u) = \int_0^u f(s) \, ds$. Por el Teorema Fundamental del Cálculo, se cumple que $\varphi'(u) = f(u)$. Los puntos de equilibrio del sistema cumplen $v = 0$ y $f(u) = 0$, es decir, se corresponden exactamente con los puntos $(\omega, 0)$ donde $\omega$ es un punto crítico de $\varphi$ ($\varphi'(\omega) = f(\omega) = 0$). Además, la primera ecuación del sistema fija el sentido horizontal del flujo en cada semiplano:
+\[
+    u' = v
+    \begin{cases}
+        > 0 & \text{si } v > 0 \text{ (las órbitas avanzan hacia la derecha)}, \\
+        < 0 & \text{si } v < 0 \text{ (las órbitas retroceden hacia la izquierda)}.
+    \end{cases}
+\]
+La intersección de la gráfica de $\varphi(u)$ con los distintos niveles de energía total $E_T$ determina la forma de las trayectorias en el plano $(u, v)$ (que existen únicamente donde $E_T - \varphi(u) \ge 0$):
+
+\begin{itemize}
+    \item \textbf{Máximo local de $\varphi$ en $u = \omega$ (punto de silla):} Supongamos que $\varphi$ alcanza un máximo local estricto en $\omega$.
+    \begin{itemize}
+        \item Si $E_T > \varphi(\omega)$, se tiene $E_T - \varphi(u) > 0$ en todo el entorno, dando lugar a dos curvas abiertas disjuntas que no cortan al eje $v = 0$ (una en $v > 0$ moviéndose hacia la derecha y otra en $v < 0$ hacia la izquierda).
+        \item Si $E_T = \varphi(\omega)$ (el nivel de energía total coincide con el máximo de $\varphi$), ambas ramas $v = \pm \sqrt{2(\varphi(\omega) - \varphi(u))}$ confluyen en el punto de equilibrio $(\omega, 0)$, formando dos separatrices que se cruzan transversalmente.
+        \item Si $E_T < \varphi(\omega)$, la condición $E_T - \varphi(u) \ge 0$ excluye el intervalo $(u_-, u_+)$ comprendido entre los dos cortes $\varphi(u_\pm) = E_T$ en torno a $\omega$. Se generan así dos curvas con puntos de retorno en $(u_-, 0)$ y $(u_+, 0)$ donde la tangente es vertical y el flujo cambia de sentido horizontal al cruzar el eje $u$.
+    \end{itemize}
+    En consecuencia, un máximo local estricto del potencial $\varphi$ origina un \textbf{punto de silla} en $(\omega, 0)$:
+
+    \begin{center}
+    \begin{tikzpicture}[>=stealth, scale=1.05]
+        % Gráfica superior: potencial phi(u) con máximo local en omega = 2.0
+        \begin{scope}[yshift=3.5cm]
+            \draw[->] (-0.3, 0) -- (4.4, 0) node[right] {$u$};
+            \draw[->] (0, -0.2) -- (0, 2.4) node[above] {$\varphi(u)$};
+            \draw[thick, teal!80!black, domain=0.25:3.75, samples=100] plot (\x, { 1.7 - 0.35*(\x - 2.0)^2 });
+
+            % Niveles de energía
+            \draw[dashed, gray] (0, 2.05) -- (4.0, 2.05) node[right, black, font=\small] {$E_T > \varphi(\omega)$};
+            \draw[dashed, blue!70!black] (0, 1.70) -- (4.0, 1.70) node[right, font=\small] {$E_T = \varphi(\omega)$};
+            \draw[dashed, red!75!black] (0, 1.20) -- (4.0, 1.20) node[right, font=\small] {$E_T < \varphi(\omega)$};
+
+            % Puntos clave y líneas de proyección verticales hacia el plano de fases
+            \fill[blue!70!black] (2.0, 1.70) circle (1.6pt);
+            \fill[red!75!black] (0.805, 1.20) circle (1.6pt);
+            \fill[red!75!black] (3.195, 1.20) circle (1.6pt);
+
+            \draw[dashed, gray] (2.0, 1.70) -- (2.0, 0) node[below left, black, font=\small] {$\omega$} -- (2.0, -3.5);
+            \draw[dashed, gray] (0.805, 1.20) -- (0.805, -3.5);
+            \draw[dashed, gray] (3.195, 1.20) -- (3.195, -3.5);
+        \end{scope}
+
+        % Gráfica inferior: retrato de fases (u, v)
+        \begin{scope}[yshift=0cm]
+            \draw[->] (-0.3, 0) -- (4.4, 0) node[right] {$u$};
+            \draw[->] (0, -1.7) -- (0, 1.7) node[above] {$v$};
+
+            % Separatrices (E_T = phi(omega))
+            \draw[thick, blue!75!black, domain=0.45:3.55, samples=50] plot (\x, { 0.84*(\x - 2.0) });
+            \draw[thick, blue!75!black, domain=0.45:3.55, samples=50] plot (\x, { -0.84*(\x - 2.0) });
+            \draw[->, thick, blue!75!black] (0.9, 0.924) -- (1.15, 0.714);
+            \draw[->, thick, blue!75!black] (2.8, 0.672) -- (3.05, 0.882);
+            \draw[->, thick, blue!75!black] (3.05, -0.882) -- (2.8, -0.672);
+            \draw[->, thick, blue!75!black] (1.15, -0.714) -- (0.9, -0.924);
+
+            % E_T > phi(omega)
+            \draw[thick, gray!80!black, domain=0.6:3.4, samples=60] plot (\x, { sqrt(0.5 + 0.6*(\x - 2.0)^2) });
+            \draw[thick, gray!80!black, domain=0.6:3.4, samples=60] plot (\x, { -sqrt(0.5 + 0.6*(\x - 2.0)^2) });
+            \draw[->, thick, gray!80!black] (1.85, 0.72) -- (2.15, 0.72);
+            \draw[->, thick, gray!80!black] (2.15, -0.72) -- (1.85, -0.72);
+
+            % E_T < phi(omega): ramas izquierda y derecha con corte vertical en u_- y u_+
+            \draw[thick, red!75!black, domain=-1.2:1.2, samples=50] plot ({ 0.805 - 0.35*(\x)^2 }, { \x });
+            \draw[->, thick, red!75!black] ({0.805 - 0.35*0.8^2}, 0.8) -- ({0.805 - 0.35*0.6^2}, 0.6);
+            \draw[->, thick, red!75!black] ({0.805 - 0.35*0.6^2}, -0.6) -- ({0.805 - 0.35*0.8^2}, -0.8);
+
+            \draw[thick, red!75!black, domain=-1.2:1.2, samples=50] plot ({ 3.195 + 0.35*(\x)^2 }, { \x });
+            \draw[->, thick, red!75!black] ({3.195 + 0.35*0.6^2}, 0.6) -- ({3.195 + 0.35*0.8^2}, 0.8);
+            \draw[->, thick, red!75!black] ({3.195 + 0.35*0.8^2}, -0.8) -- ({3.195 + 0.35*0.6^2}, -0.6);
+
+            \fill[black] (2.0, 0) circle (2pt) node[below=3pt, font=\small] {$\omega$};
+            \fill[red!75!black] (0.805, 0) circle (1.5pt) node[below left, font=\scriptsize] {$u_-$};
+            \fill[red!75!black] (3.195, 0) circle (1.5pt) node[below right, font=\scriptsize] {$u_+$};
+        \end{scope}
+    \end{tikzpicture}
+    \end{center}
+
+    \item \textbf{Mínimo local de $\varphi$ en $u = \omega$ (centro):} Supongamos ahora que $\varphi$ alcanza un mínimo local estricto en $\omega$.
+    \begin{itemize}
+        \item Si $E_T < \varphi(\omega)$, se tiene $E_T - \varphi(u) < 0$ en todo el entorno, por lo que no existen trayectorias reales con ese nivel de energía.
+        \item Si $E_T = \varphi(\omega)$, el único punto admisible es $(u, v) = (\omega, 0)$, es decir, el propio equilibrio.
+        \item Si $E_T > \varphi(\omega)$, la desigualdad $E_T - \varphi(u) \ge 0$ se verifica en un intervalo acotado $[u_-, u_+]$ alrededor de $\omega$, generando curvas cerradas simples simétricas respecto al eje $u$ que encierran a $(\omega, 0)$. Como $u' = v > 0$ en el semiplano superior y $u' = v < 0$ en el inferior, las órbitas cerradas se recorren en \textbf{sentido horario}.
+    \end{itemize}
+    Por la Propiedad 3 de los sistemas autónomos, cada curva cerrada de Jordan sin equilibrios corresponde a una \textbf{órbita periódica}; luego un mínimo local estricto de $\varphi$ produce un \textbf{centro} en $(\omega, 0)$:
+
+    \begin{center}
+    \begin{tikzpicture}[>=stealth, scale=1.05]
+        % Gráfica superior: potencial phi(u) con mínimo local en omega = 2.0
+        \begin{scope}[yshift=3.5cm]
+            \draw[->] (-0.3, 0) -- (4.4, 0) node[right] {$u$};
+            \draw[->] (0, -0.2) -- (0, 2.3) node[above] {$\varphi(u)$};
+            \draw[thick, teal!80!black, domain=0.35:3.65, samples=100] plot (\x, { 0.8 + 0.38*(\x - 2.0)^2 });
+
+            % Niveles de energía
+            \draw[dashed, blue!70!black] (0, 1.45) -- (4.0, 1.45) node[right, font=\small] {$E_T > \varphi(\omega)$};
+            \draw[thick, gray!80!black] (0, 0.80) -- (4.0, 0.80) node[right, black, font=\small] {$E_T = \varphi(\omega)$};
+            \draw[thick, red!75!black] (0, 0.35) -- (4.0, 0.35) node[right, font=\small] {$E_T < \varphi(\omega)$};
+
+            % Cortes para E_T = 1.45: 2.0 +- sqrt(0.65/0.38) = 2.0 +- 1.308 -> 0.692 y 3.308
+            \fill[black] (2.0, 0.80) circle (1.6pt);
+            \fill[blue!70!black] (0.692, 1.45) circle (1.6pt);
+            \fill[blue!70!black] (3.308, 1.45) circle (1.6pt);
+
+            \draw[dashed, gray] (2.0, 0.80) -- (2.0, 0) node[below left, black, font=\small] {$\omega$} -- (2.0, -3.5);
+            \draw[dashed, gray] (0.692, 1.45) -- (0.692, -3.5);
+            \draw[dashed, gray] (3.308, 1.45) -- (3.308, -3.5);
+        \end{scope}
+
+        % Gráfica inferior: retrato de fases (u, v) con centro en (omega, 0)
+        \begin{scope}[yshift=0cm]
+            \draw[->] (-0.3, 0) -- (4.4, 0) node[right] {$u$};
+            \draw[->] (0, -1.5) -- (0, 1.5) node[above] {$v$};
+
+            % Órbitas cerradas periódicas en sentido horario
+            \draw[thick, blue!75!black] (2.0, 0) ellipse (1.308 and 1.15);
+            \draw[->, thick, blue!75!black] (1.92, 1.15) -- (2.12, 1.15);
+            \draw[->, thick, blue!75!black] (2.12, -1.15) -- (1.92, -1.15);
+
+            \draw[thick, teal!80!black] (2.0, 0) ellipse (0.72 and 0.64);
+            \draw[->, thick, teal!80!black] (1.92, 0.64) -- (2.10, 0.64);
+            \draw[->, thick, teal!80!black] (2.10, -0.64) -- (1.92, -0.64);
+
+            \fill[black] (2.0, 0) circle (2pt) node[below right, font=\small] {$\omega$};
+            \fill[blue!70!black] (0.692, 0) circle (1.5pt) node[below left, font=\scriptsize] {$u_-$};
+            \fill[blue!70!black] (3.308, 0) circle (1.5pt) node[below right, font=\scriptsize] {$u_+$};
+        \end{scope}
+    \end{tikzpicture}
+    \end{center}
+\end{itemize}
