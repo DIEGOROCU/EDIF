@@ -1914,3 +1914,359 @@ La intersección de la gráfica de $\varphi(u)$ con los distintos niveles de ene
     \end{tikzpicture}
     \end{center}
 \end{itemize}
+
+\paragraph{Ejemplo: el potencial biestable $-u'' = \lambda u - a u^3$ ($\lambda, a > 0$).}
+Recordemos que, para cualquier sistema conservativo $-u'' = f(u)$ con energía potencial $\varphi(\xi) = \int_0^\xi f(s)\,ds$, se cumple $\varphi'(\xi) = f(\xi)$, por lo que los puntos críticos de $\varphi$ coinciden exactamente con $f^{-1}(0)$, es decir, con las soluciones constantes (equilibrios) de la ecuación.
+
+Consideremos el caso concreto:
+\[
+    -u'' = \lambda u - a u^3, \qquad \lambda > 0, \quad a > 0.
+\]
+Calculamos la energía potencial (que siempre puede obtenerse directamente mediante productos cruzados):
+\[
+    \varphi(u) = \int_0^u (\lambda s - a s^3) \, ds = \lambda \frac{u^2}{2} - \frac{a}{4} u^4.
+\]
+Sus raíces (cortes con el eje horizontal) se obtienen resolviendo
+\[
+    u^2 \left(\frac{\lambda}{2} - \frac{a}{4} u^2\right) = 0 \implies u = 0 \text{ (raíz doble)}, \qquad u^2 = \frac{2\lambda}{a} \implies u = \pm \sqrt{\frac{2\lambda}{a}}.
+\]
+Por otro lado, los puntos críticos de $\varphi$ vienen dados por:
+\[
+    \varphi'(u) = \lambda u - a u^3 = u(\lambda - a u^2) = 0 \iff u = 0, \qquad u = \pm \sqrt{\frac{\lambda}{a}}.
+\]
+En $u = 0$ la función potencial alcanza un mínimo local ($\varphi(0) = 0$), generando un \textbf{centro} en $(0, 0)$, mientras que en $u = \pm \sqrt{\frac{\lambda}{a}}$ alcanza sendos máximos globales de altura $E = \varphi\bigl(\pm\sqrt{\lambda/a}\bigr) = \frac{\lambda^2}{4a}$, originando dos \textbf{puntos de silla} en $\bigl(\pm\sqrt{\lambda/a}, \, 0\bigr)$.
+
+Al proyectar verticalmente los distintos niveles de energía $E \in \mathbb{R}$ (donde existen trayectorias reales únicamente si $\varphi(u) \le E$, con velocidad $v = \pm\sqrt{2(E - \varphi(u))}$) desde la gráfica del potencial hasta el plano de fases $(u, v)$, obtenemos la dinámica completa del sistema de primer orden asociado:
+
+\begin{center}
+\begin{tikzpicture}[>=stealth, xscale=1.55, yscale=1.15]
+    % =========================================================
+    % GRÁFICA SUPERIOR: POTENCIAL phi(u) = u^2 - 0.25*u^4
+    % (con lambda = 2, a = 1 -> max en +-sqrt(2) = +-1.414 de altura 1,
+    %  raices en +-2, 0)
+    % =========================================================
+    \begin{scope}[yshift=3.8cm]
+        \draw[->] (-2.7, 0) -- (2.7, 0) node[right, font=\small] {$u$};
+        \draw[->] (0, -1.6) -- (0, 2.0) node[above, font=\small] {$\varphi(u)$};
+
+        % Curva potencial
+        \draw[very thick, blue!75!black, domain=-2.28:2.28, samples=120]
+            plot (\x, { (\x)^2 - 0.25*(\x)^4 });
+
+        % Niveles de energía E
+        % Nivel alto E = 1.45 > phi(+-sqrt(lambda/a))
+        \draw[thick, gray!80!black] (-2.45, 1.45) -- (2.45, 1.45) node[right, black, font=\small] {$E > \varphi\bigl(\pm\sqrt{\tfrac{\lambda}{a}}\bigr)$};
+        % Nivel crítico E = 1.00 = phi(+-sqrt(lambda/a))
+        \draw[thick, teal!80!black] (-2.45, 1.00) -- (2.45, 1.00) node[right, font=\small] {$E = \varphi\bigl(\pm\sqrt{\tfrac{\lambda}{a}}\bigr)$};
+        % Nivel intermedio E = 0.55
+        \draw[thick, red!75!black] (-2.45, 0.55) -- (2.45, 0.55) node[right, font=\small] {$E \in \bigl(0, \varphi\bigl(\pm\sqrt{\tfrac{\lambda}{a}}\bigr)\bigr)$};
+        % Nivel negativo E = -0.50
+        \draw[thick, orange!85!black] (-2.45, -0.50) -- (2.45, -0.50) node[right, font=\small] {$E < 0$};
+
+        % Etiquetas de abscisas críticas en el potencial
+        \node[below left, font=\scriptsize] at (-2.02, -0.02) {$-\sqrt{\frac{2\lambda}{a}}$};
+        \node[below, font=\scriptsize] at (-1.414, -0.02) {$-\sqrt{\frac{\lambda}{a}}$};
+        \node[below left, font=\scriptsize] at (0, -0.02) {$0$};
+        \node[below, font=\scriptsize] at (1.414, -0.02) {$\sqrt{\frac{\lambda}{a}}$};
+        \node[below right, font=\scriptsize] at (2.02, -0.02) {$\sqrt{\frac{2\lambda}{a}}$};
+
+        % Puntos y líneas verticales de proyección hacia la cinética
+        \fill[teal!80!black] (-1.414, 1.00) circle (1.4pt);
+        \fill[teal!80!black] ( 1.414, 1.00) circle (1.4pt);
+        \draw[dashed, gray!70] (-1.414, 1.00) -- (-1.414, -3.8);
+        \draw[dashed, gray!70] ( 1.414, 1.00) -- ( 1.414, -3.8);
+
+        % Proyecciones de E = 0.55 (cortes en +-0.811 y +-1.828)
+        \fill[red!75!black] (-0.811, 0.55) circle (1.3pt);
+        \fill[red!75!black] ( 0.811, 0.55) circle (1.3pt);
+        \fill[red!75!black] (-1.828, 0.55) circle (1.3pt);
+        \fill[red!75!black] ( 1.828, 0.55) circle (1.3pt);
+        \draw[dashed, gray!70] (-0.811, 0.55) -- (-0.811, -3.8);
+        \draw[dashed, gray!70] ( 0.811, 0.55) -- ( 0.811, -3.8);
+        \draw[dashed, gray!70] (-1.828, 0.55) -- (-1.828, -3.8);
+        \draw[dashed, gray!70] ( 1.828, 0.55) -- ( 1.828, -3.8);
+
+        % Proyecciones de E = -0.50 (cortes en +-2.109)
+        \fill[orange!85!black] (-2.109, -0.50) circle (1.3pt);
+        \fill[orange!85!black] ( 2.109, -0.50) circle (1.3pt);
+        \draw[dashed, gray!70] (-2.109, -0.50) -- (-2.109, -3.8);
+        \draw[dashed, gray!70] ( 2.109, -0.50) -- ( 2.109, -3.8);
+
+        % Etiqueta derecha de bloque
+        \node[anchor=west, font=\small] at (2.8, 0.2) {\textsc{Potencial}};
+    \end{scope}
+
+    % =========================================================
+    % GRÁFICA INFERIOR: CINÉTICA / PLANO DE FASES (u, v = u')
+    % =========================================================
+    \begin{scope}[yshift=0cm]
+        \draw[->] (-2.7, 0) -- (2.7, 0) node[right, font=\small] {$u$};
+        \draw[->] (0, -2.0) -- (0, 2.0) node[above, font=\small] {$v = u'$};
+
+        % 1) E = 1.45 > 1: dos ramas abiertas (superior hacia la derecha, inferior hacia la izquierda)
+        \draw[thick, gray!85!black, domain=-2.35:2.35, samples=100]
+            plot (\x, { sqrt(2.9 - 2*(\x)^2 + 0.5*(\x)^4) });
+        \draw[thick, gray!85!black, domain=-2.35:2.35, samples=100]
+            plot (\x, { -sqrt(2.9 - 2*(\x)^2 + 0.5*(\x)^4) });
+        \draw[->, thick, gray!85!black] (-0.1, {sqrt(2.9)}) -- (0.15, {sqrt(2.9)});
+        \draw[->, thick, gray!85!black] (0.1, {-sqrt(2.9)}) -- (-0.15, {-sqrt(2.9)});
+
+        % 2) E = 1: separatrices heteroclinas (parábolas exactas v = +- (2 - u^2)/sqrt(2))
+        % Arco heteroclino superior (de -sqrt(2) a +sqrt(2)) y ramas exteriores superiores
+        \draw[thick, teal!80!black, domain=-1.414:1.414, samples=80]
+            plot (\x, { (2 - (\x)^2)/sqrt(2) });
+        \draw[thick, teal!80!black, domain=-1.414:1.414, samples=80]
+            plot (\x, { -(2 - (\x)^2)/sqrt(2) });
+        \draw[->, thick, teal!80!black] (-0.1, {2/sqrt(2)}) -- (0.15, {2/sqrt(2)});
+        \draw[->, thick, teal!80!black] (0.1, {-2/sqrt(2)}) -- (-0.15, {-2/sqrt(2)});
+
+        % Ramas exteriores de las sillas (|u| >= sqrt(2))
+        \draw[thick, teal!80!black, domain=-2.22:-1.414, samples=50]
+            plot (\x, { ((\x)^2 - 2)/sqrt(2) });
+        \draw[thick, teal!80!black, domain=-2.22:-1.414, samples=50]
+            plot (\x, { -((\x)^2 - 2)/sqrt(2) });
+        \draw[thick, teal!80!black, domain=1.414:2.22, samples=50]
+            plot (\x, { ((\x)^2 - 2)/sqrt(2) });
+        \draw[thick, teal!80!black, domain=1.414:2.22, samples=50]
+            plot (\x, { -((\x)^2 - 2)/sqrt(2) });
+        \draw[->, thick, teal!80!black] (-1.9, {(1.9^2 - 2)/sqrt(2)}) -- (-1.75, {(1.75^2 - 2)/sqrt(2)});
+        \draw[->, thick, teal!80!black] (-1.75, {-(1.75^2 - 2)/sqrt(2)}) -- (-1.9, {-(1.9^2 - 2)/sqrt(2)});
+        \draw[->, thick, teal!80!black] (1.75, {(1.75^2 - 2)/sqrt(2)}) -- (1.9, {(1.9^2 - 2)/sqrt(2)});
+        \draw[->, thick, teal!80!black] (1.9, {-(1.9^2 - 2)/sqrt(2)}) -- (1.75, {-(1.75^2 - 2)/sqrt(2)});
+
+        % 3) E = 0.55: órbita cerrada en el centro (|u| <= 0.811) y ramas de retorno exteriores
+        \draw[thick, red!75!black, domain=-0.811:0.811, samples=80]
+            plot (\x, { sqrt(max(0, 1.1 - 2*(\x)^2 + 0.5*(\x)^4)) });
+        \draw[thick, red!75!black, domain=-0.811:0.811, samples=80]
+            plot (\x, { -sqrt(max(0, 1.1 - 2*(\x)^2 + 0.5*(\x)^4)) });
+        \draw[->, thick, red!75!black] (-0.1, {sqrt(1.1)}) -- (0.15, {sqrt(1.1)});
+        \draw[->, thick, red!75!black] (0.1, {-sqrt(1.1)}) -- (-0.15, {-sqrt(1.1)});
+
+        % Órbita interior más pequeña E = 0.25 (|u| <= 0.535)
+        \draw[thick, red!55!black, domain=-0.535:0.535, samples=60]
+            plot (\x, { sqrt(max(0, 0.5 - 2*(\x)^2 + 0.5*(\x)^4)) });
+        \draw[thick, red!55!black, domain=-0.535:0.535, samples=60]
+            plot (\x, { -sqrt(max(0, 0.5 - 2*(\x)^2 + 0.5*(\x)^4)) });
+
+        % Ramas de retorno exteriores para E = 0.55 (parametrizadas por v)
+        \draw[thick, red!75!black, domain=-1.55:1.55, samples=80]
+            plot ({ -sqrt(2 + sqrt(2*(\x)^2 + 1.8)) }, { \x });
+        \draw[thick, red!75!black, domain=-1.55:1.55, samples=80]
+            plot ({  sqrt(2 + sqrt(2*(\x)^2 + 1.8)) }, { \x });
+        \draw[->, thick, red!75!black] ({-sqrt(2 + sqrt(2*0.8^2 + 1.8))}, 0.8) -- ({-sqrt(2 + sqrt(2*0.6^2 + 1.8))}, 0.6);
+        \draw[->, thick, red!75!black] ({-sqrt(2 + sqrt(2*0.6^2 + 1.8))}, -0.6) -- ({-sqrt(2 + sqrt(2*0.8^2 + 1.8))}, -0.8);
+        \draw[->, thick, red!75!black] ({ sqrt(2 + sqrt(2*0.6^2 + 1.8))}, 0.6) -- ({ sqrt(2 + sqrt(2*0.8^2 + 1.8))}, 0.8);
+        \draw[->, thick, red!75!black] ({ sqrt(2 + sqrt(2*0.8^2 + 1.8))}, -0.8) -- ({ sqrt(2 + sqrt(2*0.6^2 + 1.8))}, -0.6);
+
+        % 4) E = -0.50: ramas de retorno aún más externas
+        \draw[thick, orange!85!black, domain=-1.45:1.45, samples=80]
+            plot ({ -sqrt(2 + sqrt(2*(\x)^2 + 6.0)) }, { \x });
+        \draw[thick, orange!85!black, domain=-1.45:1.45, samples=80]
+            plot ({  sqrt(2 + sqrt(2*(\x)^2 + 6.0)) }, { \x });
+
+        % Puntos de equilibrio
+        \fill[black] (0, 0) circle (1.6pt);
+        \fill[teal!80!black] (-1.414, 0) circle (1.8pt);
+        \fill[teal!80!black] ( 1.414, 0) circle (1.8pt);
+
+        % Anotaciones a la derecha
+        \node[anchor=west, align=left, font=\small] at (2.8, 0.9) {
+            $v = \pm \sqrt{2(E - \varphi(u))}$ \\[4pt]
+            $E \in \mathbb{R}, \quad \varphi(u) \le E$
+        };
+        \node[anchor=west, align=left, font=\small] at (2.8, -0.4) {
+            \textsc{Cinética} \\[4pt]
+            \textcolor{teal!80!black}{$\bullet$ Conexiones heteroclínicas}
+        };
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{observación}
+    Para el nivel crítico $E = \varphi\bigl(\pm\sqrt{\lambda/a}\bigr)$, la curva integral contiene exactamente \textbf{8 trayectorias}: los dos equilibrios $\bigl(\pm\sqrt{\lambda/a}, \, 0\bigr)$, las dos \textbf{conexiones heteroclínicas} que los unen por $v > 0$ y $v < 0$, y las cuatro ramas abiertas no acotadas que nacen o mueren en dichas sillas.
+\end{observación}
+
+\paragraph{Perfiles temporales $u(t)$ de las soluciones.}
+A partir del diagrama de fases $(u, v)$ anterior podemos deducir directamente la forma cualitativa de las gráficas temporales $(t, u(t))$ para cada régimen energético (recordando que las trayectorias tardan un tiempo infinito en alcanzar o abandonar un equilibrio y que las ramas no acotadas explotan en tiempo finito):
+
+\begin{itemize}
+    \item \textbf{Conexiones heteroclínicas ($E = \varphi(\pm\sqrt{\lambda/a})$, $|u| < \sqrt{\lambda/a}$):} Son soluciones monótonas acotadas definidas en todo $\mathbb{R}$ que verifican $u(0) = 0$ y conectan asintóticamente ambos equilibrios silla:
+    \[
+        \lim_{t \to +\infty} u(t) = \sqrt{\frac{\lambda}{a}}, \qquad \lim_{t \to -\infty} u(t) = -\sqrt{\frac{\lambda}{a}} \qquad (\text{para } v > 0),
+    \]
+    y el sentido inverso para la rama con $v < 0$.
+
+    \begin{center}
+    \begin{tikzpicture}[>=stealth, scale=0.95]
+        \draw[->] (-2.8, 0) -- (2.8, 0) node[right, font=\small] {$t$};
+        \draw[->] (0, -1.5) -- (0, 1.5) node[above, font=\small] {$u(t)$};
+        \draw[thick, black] (-2.6,  1.1) -- (2.6,  1.1) node[right, font=\small] {$\sqrt{\frac{\lambda}{a}}$};
+        \draw[thick, black] (-2.6, -1.1) -- (2.6, -1.1) node[right, font=\small] {$-\sqrt{\frac{\lambda}{a}}$};
+        \node[below right, font=\scriptsize] at (0, 0) {$0$};
+
+        \draw[very thick, teal!80!black, domain=-2.5:2.5, samples=80] plot (\x, { 1.07*tanh(1.25*\x) });
+        \draw[very thick, teal!80!black, domain=-2.5:2.5, samples=80] plot (\x, { -1.07*tanh(1.25*\x) });
+    \end{tikzpicture}
+    \end{center}
+
+    \item \textbf{Soluciones periódicas ($0 < E < \varphi(\pm\sqrt{\lambda/a})$, $|u| < \sqrt{\lambda/a}$):} Corresponden a las órbitas cerradas alrededor del centro $(0, 0)$. Las de pequeña amplitud oscilan suavemente cerca de $0$, mientras que al acercarse al nivel crítico pasan más tiempo en las proximidades de los equilibrios $\pm\sqrt{\lambda/a}$ (mesetas más anchas).
+
+    \begin{center}
+    \begin{tikzpicture}[>=stealth, scale=0.95]
+        \draw[->] (-2.8, 0) -- (2.8, 0) node[right, font=\small] {$t$};
+        \draw[->] (0, -1.45) -- (0, 1.45) node[above, font=\small] {$u(t)$};
+        \draw[thick, black] (-2.6,  1.1) -- (2.6,  1.1) node[right, font=\small] {$\sqrt{\frac{\lambda}{a}}$};
+        \draw[thick, black] (-2.6, -1.1) -- (2.6, -1.1) node[right, font=\small] {$-\sqrt{\frac{\lambda}{a}}$};
+        \node[below right, font=\scriptsize] at (0, 0) {$0$};
+
+        % Oscilación pequeña
+        \draw[dashed, red!55!black, domain=-2.5:2.5, samples=100] plot (\x, { 0.28*sin(240*\x) });
+        % Oscilación grande cercana a la heteroclina
+        \draw[very thick, red!75!black, domain=-2.5:2.5, samples=140]
+            plot (\x, { 1.02*tanh(2.5*sin(110*\x)) });
+    \end{tikzpicture}
+    \end{center}
+
+    \item \textbf{Ramas exteriores del nivel crítico ($E = \varphi(\pm\sqrt{\lambda/a})$, $|u| > \sqrt{\lambda/a}$):} Parten de (o tienden asintóticamente hacia) $\pm\sqrt{\lambda/a}$ en un extremo temporal y explotan en tiempo finito hacia $\pm\infty$ en el otro.
+
+    \begin{center}
+    \begin{tikzpicture}[>=stealth, scale=0.95]
+        \draw[->] (-2.8, 0) -- (2.8, 0) node[right, font=\small] {$t$};
+        \draw[->] (0, -2.0) -- (0, 2.0) node[above, font=\small] {$u(t)$};
+        \draw[thick, black] (-2.6,  0.7) -- (2.6,  0.7) node[right, font=\small] {$\sqrt{\frac{\lambda}{a}}$};
+        \draw[thick, black] (-2.6, -0.7) -- (2.6, -0.7) node[right, font=\small] {$-\sqrt{\frac{\lambda}{a}}$};
+
+        % Asíntotas verticales
+        \draw[dashed, teal!70!black] (-2.1, -1.9) -- (-2.1, 1.9);
+        \draw[dashed, teal!70!black] ( 2.1, -1.9) -- ( 2.1, 1.9);
+
+        % Ramas por encima de sqrt(lambda/a)
+        \draw[thick, teal!80!black, domain=-1.92:2.2, samples=70] plot (\x, { 0.72 + 1.15*exp(-1.4*(\x + 1.92)) });
+        \draw[thick, teal!80!black, domain=-2.2:1.92, samples=70] plot (\x, { 0.72 + 1.15*exp( 1.4*(\x - 1.92)) });
+
+        % Ramas por debajo de -sqrt(lambda/a)
+        \draw[thick, teal!80!black, domain=-1.92:2.2, samples=70] plot (\x, { -0.72 - 1.15*exp(-1.4*(\x + 1.92)) });
+        \draw[thick, teal!80!black, domain=-2.2:1.92, samples=70] plot (\x, { -0.72 - 1.15*exp( 1.4*(\x - 1.92)) });
+    \end{tikzpicture}
+    \end{center}
+
+    \item \textbf{Ramas exteriores de retorno ($E < \varphi(\pm\sqrt{\lambda/a})$, $|u| > \sqrt{\lambda/a}$):} Presentan un único punto de retorno (mínimo por encima de $\sqrt{\lambda/a}$ o máximo por debajo de $-\sqrt{\lambda/a}$) y explotan en tiempo finito en ambos sentidos temporales.
+
+    \begin{center}
+    \begin{tikzpicture}[>=stealth, scale=0.95]
+        \draw[->] (-2.8, 0) -- (2.8, 0) node[right, font=\small] {$t$};
+        \draw[->] (0, -2.0) -- (0, 2.0) node[above, font=\small] {$u(t)$};
+        \draw[thick, black] (-2.6,  0.65) -- (2.6,  0.65) node[right, font=\small] {$\sqrt{\frac{\lambda}{a}}$};
+        \draw[thick, black] (-2.6, -0.65) -- (2.6, -0.65) node[right, font=\small] {$-\sqrt{\frac{\lambda}{a}}$};
+
+        % Ramas superiores en forma de U
+        \draw[thick, blue!75!black, domain=-1.1:1.1, samples=60] plot (\x, { 0.78 + 0.9*(\x)^2 });
+        \draw[thick, blue!75!black, domain=-0.65:0.65, samples=50] plot (\x, { 1.15 + 1.7*(\x)^2 });
+
+        % Ramas inferiores en forma de U invertida
+        \draw[thick, blue!75!black, domain=-1.1:1.1, samples=60] plot (\x, { -0.78 - 0.9*(\x)^2 });
+        \draw[thick, blue!75!black, domain=-0.65:0.65, samples=50] plot (\x, { -1.15 - 1.7*(\x)^2 });
+    \end{tikzpicture}
+    \end{center}
+
+    \item \textbf{Órbitas no acotadas monótonas ($E > \varphi(\pm\sqrt{\lambda/a})$):} Atraviesan todo el rango real de forma estrictamente monótona (creciente si $v > 0$, decreciente si $v < 0$), explotando en tiempo finito hacia $-\infty$ y $+\infty$ en sendas asíntotas verticales $T_{\min}$ y $T_{\max}$.
+
+    \begin{center}
+    \begin{tikzpicture}[>=stealth, scale=0.95]
+        \draw[->] (-2.8, 0) -- (2.8, 0) node[right, font=\small] {$t$};
+        \draw[->] (0, -2.0) -- (0, 2.0) node[above, font=\small] {$u(t)$};
+        \draw[thick, black] (-2.6,  0.75) -- (2.6,  0.75) node[right, font=\small] {$\sqrt{\frac{\lambda}{a}}$};
+        \draw[thick, black] (-2.6, -0.75) -- (2.6, -0.75) node[right, font=\small] {$-\sqrt{\frac{\lambda}{a}}$};
+
+        \draw[dashed, blue!60!black] (-1.85, -1.9) -- (-1.85, 1.9);
+        \draw[dashed, blue!60!black] ( 1.85, -1.9) -- ( 1.85, 1.9);
+
+        \draw[thick, blue!75!black, domain=-1.68:1.68, samples=80]
+            plot (\x, { 0.42*\x + 0.14*(\x)^3 + 0.18*tan(48*\x) });
+    \end{tikzpicture}
+    \end{center}
+\end{itemize}
+
+\begin{observación}[Ejercicio propuesto]
+    Repetir este mismo análisis (potencial, plano de fases y perfiles temporales) para la ecuación cuadrática $-u'' = \lambda u - a u^2$ ($\lambda, a > 0$).
+\end{observación}
+
+\ejemplo{
+    \textbf{Ejercicio para el puente (potencial de triple pozo):}
+
+    Dada la siguiente gráfica cualitativa de la energía potencial $\varphi(u)$ (un potencial de triple pozo con tres mínimos locales y dos máximos locales intermedios, tal que $\lim_{|u|\to\infty}\varphi(u) = +\infty$), esbozar el retrato de fases (\textbf{cinética}) del sistema conservativo asociado $-u'' = \varphi'(u)$ en el plano $(u, v)$.
+
+    \medskip
+
+    \textbf{Resolución:}
+    Denotamos por $m_1 < m_2 < m_3$ los tres mínimos locales de $\varphi$ y por $M_1 < M_2$ los dos máximos locales intermedios (con altura común $E_* = \varphi(M_1) = \varphi(M_2)$ en el caso simétrico). Proyectando los puntos críticos y los distintos niveles de energía $E$ mediante $v = \pm\sqrt{2(E - \varphi(u))}$:
+    \begin{itemize}
+        \item Los mínimos $m_1, m_2, m_3$ generan tres \textbf{centros} en $(m_1, 0)$, $(m_2, 0)$ y $(m_3, 0)$, rodeados de órbitas periódicas cerradas (en sentido horario) para niveles bajos de energía.
+        \item Los máximos $M_1, M_2$ originan dos \textbf{puntos de silla} en $(M_1, 0)$ y $(M_2, 0)$. Para el nivel crítico $E = E_*$, aparecen dos lazos homoclínicos alrededor de $(m_1, 0)$ y $(m_3, 0)$ y una doble conexión heteroclínica entre $(M_1, 0)$ y $(M_2, 0)$ rodeando al centro $(m_2, 0)$.
+        \item Para energías altas $E > E_*$, todas las trayectorias son órbitas periódicas cerradas de gran amplitud que encierran simultáneamente a los tres centros y las dos sillas, puesto que $\varphi(u) \to +\infty$ cuando $|u| \to \infty$.
+    \end{itemize}
+
+    \begin{center}
+    \begin{tikzpicture}[>=stealth, xscale=1.35, yscale=1.15]
+        % Potencial de triple pozo: phi(u) = 0.12*u^6 - 0.72*u^4 + 1.08*u^2
+        % Mínimos en u = 0, +-sqrt(3) = +-1.732 (altura 0)
+        % Máximos en u = +-1 (altura 0.48)
+        \begin{scope}[yshift=3.4cm]
+            \draw[->] (-2.4, 0) -- (2.4, 0) node[right, font=\small] {$u$};
+            \draw[->] (0, -0.2) -- (0, 1.45) node[above, font=\small] {$\varphi(u)$};
+
+            \draw[very thick, blue!75!black, domain=-2.12:2.12, samples=120]
+                plot (\x, { 0.12*(\x)^6 - 0.72*(\x)^4 + 1.08*(\x)^2 });
+
+            % Niveles de energía
+            \draw[dashed, gray!80!black] (-2.3, 0.85) -- (2.3, 0.85) node[right, black, font=\scriptsize] {$E > E_*$};
+            \draw[dashed, teal!80!black] (-2.3, 0.48) -- (2.3, 0.48) node[right, font=\scriptsize] {$E = E_*$};
+            \draw[dashed, red!75!black] (-2.3, 0.20) -- (2.3, 0.20) node[right, font=\scriptsize] {$E < E_*$};
+
+            % Líneas verticales de proyección
+            \foreach \x in {-1.732, -1.0, 1.0, 1.732} {
+                \draw[dotted, gray] (\x, 0.50) -- (\x, -3.4);
+            }
+            \node[below, font=\scriptsize] at (-1.732, -0.02) {$m_1$};
+            \node[below, font=\scriptsize] at (-1.0, -0.02) {$M_1$};
+            \node[below left, font=\scriptsize] at (0, -0.02) {$m_2$};
+            \node[below, font=\scriptsize] at (1.0, -0.02) {$M_2$};
+            \node[below, font=\scriptsize] at (1.732, -0.02) {$m_3$};
+        \end{scope}
+
+        % Retrato de fases (cinética)
+        \begin{scope}[yshift=0cm]
+            \draw[->] (-2.4, 0) -- (2.4, 0) node[right, font=\small] {$u$};
+            \draw[->] (0, -1.65) -- (0, 1.65) node[above, font=\small] {$v = u'$};
+
+            % Nivel crítico E = 0.48: v = +- sqrt(0.24) * |1 - u^2| * sqrt(4 - u^2)
+            \draw[thick, teal!80!black, domain=-2.0:2.0, samples=140]
+                plot (\x, {  sqrt(0.24)*abs(1 - (\x)^2)*sqrt(max(0, 4 - (\x)^2)) });
+            \draw[thick, teal!80!black, domain=-2.0:2.0, samples=140]
+                plot (\x, { -sqrt(0.24)*abs(1 - (\x)^2)*sqrt(max(0, 4 - (\x)^2)) });
+            \draw[->, thick, teal!80!black] (-0.1, {sqrt(0.24)*2}) -- (0.12, {sqrt(0.24)*2});
+            \draw[->, thick, teal!80!black] (0.1, {-sqrt(0.24)*2}) -- (-0.12, {-sqrt(0.24)*2});
+
+            % Órbitas cerradas alrededor de los 3 centros (E = 0.20 < E_*)
+            \draw[thick, red!75!black] (-1.732, 0) ellipse (0.28 and 0.36);
+            \draw[thick, red!75!black] ( 0.000, 0) ellipse (0.45 and 0.48);
+            \draw[thick, red!75!black] ( 1.732, 0) ellipse (0.28 and 0.36);
+
+            % Órbita periódica exterior de alta energía (E = 0.85 > E_*)
+            \draw[thick, gray!85!black, domain=-2.09:2.09, samples=140]
+                plot (\x, {  sqrt(max(0, 1.70 - 0.24*(\x)^6 + 1.44*(\x)^4 - 2.16*(\x)^2)) });
+            \draw[thick, gray!85!black, domain=-2.09:2.09, samples=140]
+                plot (\x, { -sqrt(max(0, 1.70 - 0.24*(\x)^6 + 1.44*(\x)^4 - 2.16*(\x)^2)) });
+            \draw[->, thick, gray!85!black] (-0.1, {sqrt(1.70)}) -- (0.15, {sqrt(1.70)});
+            \draw[->, thick, gray!85!black] (0.1, {-sqrt(1.70)}) -- (-0.15, {-sqrt(1.70)});
+
+            % Puntos de equilibrio
+            \fill[red!75!black] (-1.732, 0) circle (1.5pt);
+            \fill[red!75!black] ( 0.000, 0) circle (1.5pt);
+            \fill[red!75!black] ( 1.732, 0) circle (1.5pt);
+            \fill[teal!80!black] (-1.0, 0) circle (1.7pt);
+            \fill[teal!80!black] ( 1.0, 0) circle (1.7pt);
+        \end{scope}
+    \end{tikzpicture}
+    \end{center}
+}
