@@ -2518,3 +2518,296 @@ Traducimos cada tipo de trayectoria del retrato de fases anterior a su evolució
     \end{tikzpicture}
     \end{center}
 }
+
+\subsection{Métodos avanzados en sistemas dinámicos}
+
+En esta sección introducimos los conceptos fundamentales de la teoría de estabilidad de Lyapunov (1892), analizamos la estabilidad de los sistemas lineales generales en $\mathbb{R}^N$ mediante su descomposición espectral y planteamos la linealización de sistemas autónomos no lineales en torno a sus puntos de equilibrio.
+
+\subsubsection{Estabilidad en el sentido de Lyapunov}
+
+Consideremos un sistema diferencial general (no necesariamente autónomo) sujeto a un dato inicial en $t_0 \in \mathbb{R}$:
+\[
+    \begin{cases}
+        u' = f(t, u), \\
+        u(t_0) = u_0,
+    \end{cases}
+\]
+cuya solución $u(t; t_0, u_0)$ suponemos definida para todo $t \ge t_0$. De manera intuitiva, la estabilidad de una solución expresa su dependencia continua respecto de las condiciones iniciales de forma uniforme en el intervalo no acotado $[t_0, +\infty)$.
+
+\begin{definición}[Estabilidad a la derecha en el sentido de Lyapunov]
+    Se dice que la solución $u(t; t_0, u_0)$ es \textbf{estable a la derecha} en el sentido de Lyapunov cuando se verifican las dos condiciones siguientes:
+    \begin{enumerate}
+        \item Existe $\eta > 0$ tal que, siempre que $x \in B_\eta(u_0)$ (es decir, $\|x - u_0\| < \eta$), la solución $u(t; t_0, x)$ está definida para todo $t \in [t_0, +\infty)$.
+        \item Para todo $\varepsilon > 0$, existe $\delta \in (0, \eta)$ tal que
+        \[
+            \|x - u_0\| < \delta \implies \|u(t; t_0, x) - u(t; t_0, u_0)\| < \varepsilon \qquad \forall t \ge t_0.
+        \]
+    \end{enumerate}
+    En caso contrario a estas condiciones, se dice que la solución $u(t; t_0, u_0)$ es \textbf{inestable} en el sentido de Lyapunov.
+\end{definición}
+
+Geométricamente, la estabilidad de Lyapunov significa que toda solución que parte suficientemente próxima a $u_0$ permanece confinada dentro de una banda de radio $\varepsilon$ alrededor de la solución de referencia $u(t; t_0, u_0)$ para todo tiempo futuro $t \ge t_0$:
+
+\begin{center}
+\begin{tikzpicture}[>=stealth, scale=1.05]
+    % Ejes
+    \draw[->] (-0.4, 0) -- (6.2, 0) node[right] {$t$};
+    \draw[->] (0, -0.3) -- (0, 3.6) node[above] {$u(t; t_0, \cdot)$};
+    \node[below, font=\small] at (0, -0.1) {$t_0$};
+
+    % Banda de radio epsilon alrededor de u(t; t_0, u_0)
+    \draw[dashed, gray!80!black, domain=0:5.6, samples=100]
+        plot (\x, { 1.85 + 0.25*sin(115*\x) + 0.65 });
+    \draw[dashed, gray!80!black, domain=0:5.6, samples=100]
+        plot (\x, { 1.85 + 0.25*sin(115*\x) - 0.65 });
+
+    % Solución de referencia u(t; t_0, u_0)
+    \draw[thick, black, domain=0:5.6, samples=100]
+        plot (\x, { 1.85 + 0.25*sin(115*\x) });
+    \fill[black] (0, 1.85) circle (1.8pt) node[left, font=\small] {$u_0$};
+    \node[right, font=\small] at (5.65, {1.85 + 0.25*sin(115*5.6)}) {$u(t; t_0, u_0)$};
+
+    % Solución perturbada u(t; t_0, x) dentro de la banda
+    \draw[thick, blue!75!black, domain=0:5.6, samples=100]
+        plot (\x, { 1.85 + 0.25*sin(115*\x) + 0.25*cos(85*\x) + 0.12*sin(170*\x) });
+    \fill[blue!75!black] (0, 2.10) circle (1.8pt) node[above left, font=\small] {$x$};
+    \node[above right, blue!75!black, font=\small] at (3.2, 2.45) {$u(t; t_0, x)$};
+
+    % Indicador de la banda epsilon
+    \draw[<->, teal!80!black, thick] (4.85, {1.85 + 0.25*sin(115*4.85)}) -- (4.85, {1.85 + 0.25*sin(115*4.85) + 0.65}) node[midway, right, font=\scriptsize] {$\varepsilon$};
+\end{tikzpicture}
+\end{center}
+
+Cuando además las trayectorias perturbadas convergen hacia la solución de referencia a medida que avanza el tiempo, obtenemos una noción más fuerte de estabilidad:
+
+\begin{definición}[Estabilidad asintótica]
+    Supongamos que $u(t; t_0, u_0)$ es estable a la derecha en el sentido de Lyapunov. Se dice que es \textbf{asintóticamente estable} cuando, además, existe $\delta \in (0, \eta)$ tal que
+    \[
+        \|x - u_0\| < \delta \implies \lim_{t \to +\infty} \|u(t; t_0, x) - u(t; t_0, u_0)\| = 0.
+    \]
+    Intuitivamente, la solución $u(t; t_0, u_0)$ atrae a todas las soluciones que parten suficientemente cerca de $u_0$ ($x \approx u_0$).
+\end{definición}
+
+La siguiente figura ilustra este comportamiento atractor cuando $t \to +\infty$:
+
+\begin{center}
+\begin{tikzpicture}[>=stealth, scale=1.05]
+    % Ejes
+    \draw[->] (-0.4, 0) -- (5.2, 0) node[right] {$t$};
+    \draw[->] (0, -0.3) -- (0, 3.1) node[above] {$u(t; t_0, \cdot)$};
+    \node[below, font=\small] at (0, -0.1) {$t_0$};
+
+    % Solución de referencia u(t; t_0, u_0)
+    \draw[thick, black, domain=0:4.8, samples=100]
+        plot (\x, { 1.45 - 0.35*sin(85*\x) + 0.15*\x });
+    \fill[black] (0, 1.45) circle (1.8pt) node[left, font=\small] {$u_0$};
+    \node[right, font=\small] at (4.85, {1.45 - 0.35*sin(85*4.8) + 0.15*4.8}) {$u(t; t_0, u_0)$};
+
+    % Solución perturbada que converge asintóticamente a u(t; t_0, u_0)
+    \draw[thick, blue!75!black, domain=0:4.8, samples=100]
+        plot (\x, { 1.45 - 0.35*sin(85*\x) + 0.15*\x + 0.75*exp(-0.75*\x) });
+    \fill[blue!75!black] (0, 2.20) circle (1.8pt) node[left, font=\small] {$x$};
+    \node[above right, blue!75!black, font=\small] at (1.1, 2.05) {$u(t; t_0, x)$};
+
+    % Etiqueta ||x - u_0|| < delta
+    \draw[<->, teal!80!black] (0.25, 1.45) -- (0.25, 2.20) node[midway, right, font=\scriptsize] {$\|x - u_0\| < \delta$};
+\end{tikzpicture}
+\end{center}
+
+\subsubsection{Estabilidad de sistemas lineales generales en $\mathbb{R}^N$}
+
+Analizamos ahora el criterio espectral de estabilidad para un sistema lineal autónomo en dimensión arbitraria $N \ge 1$:
+\[
+    \begin{cases}
+        u' = A u, & A = (a_{ij}), \quad a_{ij} \in \mathbb{R}, \\
+        u(t_0) = x \in \mathbb{R}^N,
+    \end{cases}
+\]
+cuya única solución global viene dada por la exponencial matricial $u(t; t_0, x) = e^{A(t - t_0)} x$ para todo $t \in \mathbb{R}$.
+
+\begin{teorema}[Estabilidad de sistemas lineales con coeficientes constantes]
+    Sea $u' = A u$ con $A = (a_{ij}) \in \mathbb{R}^{N \times N}$ ($a_{ij} \in \mathbb{R}$) y sea $\sigma(A) = \{ \lambda_1, \dots, \lambda_q \}$ el espectro de $A$. Entonces, para cualquier dato inicial $u_0 \in \mathbb{R}^N$ y cualquier $t_0 \in \mathbb{R}$:
+    \begin{enumerate}
+        \item Si $\operatorname{Re} \lambda_j < 0$ para todo $j \in \{1, \dots, q\}$, entonces la solución $u(t; t_0, u_0)$ es \textbf{exponencialmente asintóticamente estable}; en concreto, existen constantes $M > 0$ y $\omega > 0$ tales que
+        \[
+            \|u(t; t_0, x) - u(t; t_0, u_0)\| \le M e^{-\omega(t - t_0)} \|x - u_0\| \qquad \forall t \ge t_0, \ \forall x \in \mathbb{R}^N.
+        \]
+        \item Si existe algún autovalor $\lambda_i \in \sigma(A)$ tal que $\operatorname{Re} \lambda_i > 0$, entonces toda solución $u(t; t_0, u_0)$ es \textbf{inestable} en el sentido de Lyapunov.
+    \end{enumerate}
+\end{teorema}
+
+\begin{proof}
+    Partimos de las expresiones explícitas $u(t; t_0, x) = e^{A(t - t_0)} x$ y $u(t; t_0, u_0) = e^{A(t - t_0)} u_0$. Definiendo el vector diferencia $v = x - u_0 \in \mathbb{R}^N \subset \mathbb{C}^N$, se tiene:
+    \[
+        u(t; t_0, x) - u(t; t_0, u_0) = e^{A(t - t_0)} (x - u_0) = e^{A(t - t_0)} v.
+    \]
+    Sean $\lambda_1, \dots, \lambda_q \in \mathbb{C}$ los autovalores distintos de $A$ ($\lambda_i \neq \lambda_j$ si $i \neq j$) y $\nu(\lambda_j) \ge 1$ el índice de cada $\lambda_j$ (el menor entero positivo tal que $N[(A - \lambda_j I)^{\nu(\lambda_j)}] = N[(A - \lambda_j I)^{\nu(\lambda_j) + 1}]$). Por el teorema de descomposición espectral en subespacios propios generalizados, $\mathbb{C}^N$ se descompone en suma directa como:
+    \[
+        \mathbb{C}^N = N\bigl[(A - \lambda_1 I)^{\nu(\lambda_1)}\bigr] \oplus \dots \oplus N\bigl[(A - \lambda_q I)^{\nu(\lambda_q)}\bigr].
+    \]
+    En consecuencia, el vector $v$ admite una descomposición única de la forma
+    \[
+        v = v_1 + \dots + v_q, \qquad \text{con } v_j \in N\bigl[(A - \lambda_j I)^{\nu(\lambda_j)}\bigr] \quad \forall j \in \{1, \dots, q\}.
+    \]
+    Aplicando la linealidad de $e^{A(t - t_0)}$ y teniendo en cuenta que $\lambda_j I (t - t_0)$ conmuta con $(A - \lambda_j I)(t - t_0)$, obtenemos:
+    \[
+        e^{A(t - t_0)} v = e^{A(t - t_0)} \sum_{j=1}^q v_j = \sum_{j=1}^q e^{A(t - t_0)} v_j = \sum_{j=1}^q e^{(A - \lambda_j I)(t - t_0) + \lambda_j I (t - t_0)} v_j = \sum_{j=1}^q e^{\lambda_j (t - t_0)} e^{(A - \lambda_j I)(t - t_0)} v_j.
+    \]
+    Al desarrollar en serie de potencias la exponencial $e^{(A - \lambda_j I)(t - t_0)}$, el hecho de que $v_j \in N\bigl[(A - \lambda_j I)^{\nu(\lambda_j)}\bigr]$ implica que $(A - \lambda_j I)^k v_j = 0$ para todo $k \ge \nu(\lambda_j)$. Por lo tanto, todos los términos a partir de orden $\nu(\lambda_j)$ se anulan, reduciéndose cada sumando a un polinomio finito multiplicado por la exponencial:
+    \[
+        e^{A(t - t_0)} v = \sum_{j=1}^q e^{\lambda_j (t - t_0)} \left[ I + (t - t_0)(A - \lambda_j I) + \dots + \frac{(t - t_0)^{\nu(\lambda_j) - 1}}{(\nu(\lambda_j) - 1)!} (A - \lambda_j I)^{\nu(\lambda_j) - 1} \right] v_j.
+    \]
+    Tomando normas para $t \ge t_0$, aplicando la desigualdad triangular, la submultiplicatividad de la norma matricial y la igualdad $|e^{\lambda_j (t - t_0)}| = e^{\operatorname{Re} \lambda_j (t - t_0)}$, resulta:
+    \[
+        \|u(t; t_0, x) - u(t; t_0, u_0)\| \le \sum_{j=1}^q e^{\operatorname{Re} \lambda_j (t - t_0)} \left( \|I\| + (t - t_0) \|A - \lambda_j I\| + \dots + \frac{(t - t_0)^{\nu(\lambda_j) - 1}}{(\nu(\lambda_j) - 1)!} \|A - \lambda_j I\|^{\nu(\lambda_j) - 1} \right) \|v_j\|.
+    \]
+    Denotando por $P_j(t - t_0)$ al polinomio entre paréntesis (de grado a lo sumo $\nu(\lambda_j) - 1$ y coeficientes no negativos), para cualquier $\varepsilon > 0$ podemos reescribir la estimación como:
+    \[
+        \|u(t; t_0, x) - u(t; t_0, u_0)\| \le \sum_{j=1}^q e^{\operatorname{Re} \lambda_j (t - t_0)} P_j(t - t_0) \|v_j\| = \sum_{j=1}^q e^{(\operatorname{Re} \lambda_j + \varepsilon)(t - t_0)} e^{-\varepsilon(t - t_0)} P_j(t - t_0) \|v_j\|.
+    \]
+
+    \textbf{Caso 1: $\operatorname{Re} \lambda_j < 0$ para todo $j \in \{1, \dots, q\}$.}
+    Bajo esta hipótesis, todos los autovalores están contenidos en el semiplano complejo izquierdo abierto. Podemos elegir $\varepsilon > 0$ suficientemente pequeño de modo que
+    \[
+        \max_{1 \le j \le q} \operatorname{Re} \lambda_j + \varepsilon = -\omega < 0,
+    \]
+    como se representa en el plano complejo:
+
+    \begin{center}
+    \begin{tikzpicture}[>=stealth, scale=1.0]
+        % Ejes del plano complejo
+        \draw[->] (-4.2, 0) -- (1.4, 0) node[right, font=\small] {$\operatorname{Re} z$};
+        \draw[->] (0, -1.8) -- (0, 1.8) node[above, font=\small] {$\operatorname{Im} z$};
+
+        % Autovalores en el semiplano izquierdo (Re < 0)
+        \node[red!75!black, font=\small] at (-2.7,  1.0) {$\times$};
+        \node[red!75!black, font=\small] at (-2.7, -1.0) {$\times$};
+        \node[red!75!black, font=\small] at (-3.3,  0.0) {$\times$};
+        \node[red!75!black, font=\small] at (-1.8,  0.55) {$\times$};
+        \node[red!75!black, font=\small] at (-1.8, -0.55) {$\times$};
+
+        % Línea vertical en max Re(lambda_j) = -1.8
+        \draw[dashed, blue!70!black] (-1.8, -1.4) -- (-1.8, 1.4);
+        \node[above left, blue!70!black, font=\scriptsize] at (-1.8, 1.25) {$\max \operatorname{Re} \lambda_j$};
+
+        % Marca de -omega = -0.85
+        \draw[thick, teal!80!black] (-0.85, -0.14) -- (-0.85, 0.14);
+        \node[above right, teal!80!black, font=\small] at (-0.95, 0.12) {$-\omega$};
+
+        % Intervalo epsilon entre max Re(lambda_j) y -omega
+        \draw[<->, thick, orange!85!black] (-1.8, -0.22) -- (-0.85, -0.22) node[midway, below, font=\small] {$\varepsilon$};
+    \end{tikzpicture}
+    \end{center}
+
+    Entonces $\operatorname{Re} \lambda_j + \varepsilon \le -\omega < 0$ para todo $j$, luego $e^{(\operatorname{Re} \lambda_j + \varepsilon)(t - t_0)} \le e^{-\omega(t - t_0)}$ para todo $t \ge t_0$. Además, para cada $j \in \{1, \dots, q\}$, la función continua $s \mapsto e^{-\varepsilon s} P_j(s)$ verifica $\lim_{s \to +\infty} e^{-\varepsilon s} P_j(s) = 0$ (al ser $\varepsilon > 0$ y $P_j$ un polinomio), por lo que está acotada en $[0, +\infty)$ por una constante $M_j > 0$. Tomando $M_0 = \max_{1 \le j \le q} M_j$, obtenemos:
+    \[
+        \|u(t; t_0, x) - u(t; t_0, u_0)\| \le M_0 e^{-\omega(t - t_0)} \sum_{j=1}^q \|v_j\| \qquad \forall t \ge t_0.
+    \]
+    Para acotar $\sum_{j=1}^q \|v_j\|$ en términos de $\|v\| = \|x - u_0\|$, observamos que, al ser $\mathbb{C}^N = \bigoplus_{j=1}^q N\bigl[(A - \lambda_j I)^{\nu(\lambda_j)}\bigr]$ una suma directa, la aplicación
+    \[
+        \|v\|_* = \sum_{j=1}^q \|v_j\|
+    \]
+    define una norma en $\mathbb{C}^N$ (cumple la no negatividad, se anula si y solo si cada componente $v_j = 0$, y satisface la homogeneidad y la desigualdad triangular por la linealidad y unicidad de la descomposición). Como $\mathbb{C}^N$ tiene dimensión finita, todas sus normas son equivalentes; por tanto, existe una constante $C > 0$ tal que
+    \[
+        \sum_{j=1}^q \|v_j\| = \|v\|_* \le C \|v\| = C \|x - u_0\| \qquad \forall v \in \mathbb{C}^N.
+    \]
+    Llamando $M = M_0 C > 0$, llegamos a la cota exponencial deseada:
+    \[
+        \|u(t; t_0, x) - u(t; t_0, u_0)\| \le M e^{-\omega(t - t_0)} \|x - u_0\| \qquad \forall t \ge t_0.
+    \]
+    En particular, dado $\tilde{\varepsilon} > 0$, basta tomar $\delta = \tilde{\varepsilon} / M$ (con $\eta = +\infty$, pues todas las soluciones son globales) para garantizar $\|u(t; t_0, x) - u(t; t_0, u_0)\| < \tilde{\varepsilon}$ para todo $t \ge t_0$, y como $\omega > 0$, también se cumple $\lim_{t \to +\infty} \|u(t; t_0, x) - u(t; t_0, u_0)\| = 0$. Así, $u(t; t_0, u_0)$ es \textbf{exponencialmente asintóticamente estable}.
+
+    \textbf{Caso 2: Existe $\lambda_i \in \sigma(A)$ con $\operatorname{Re} \lambda_i > 0$.}
+    Sin pérdida de generalidad, supongamos $\operatorname{Re} \lambda_1 > 0$ y sea $w \in N[A - \lambda_1 I] \setminus \{0\} \subset \mathbb{C}^N$ un autovector asociado. Entonces $u(t; t_0, w) = e^{A(t - t_0)} w = e^{\lambda_1 (t - t_0)} w$, cuya norma crece exponencialmente hacia infinito:
+    \[
+        \|u(t; t_0, w) - u(t; t_0, 0)\| = \|e^{\lambda_1 (t - t_0)} w\| = e^{\operatorname{Re} \lambda_1 (t - t_0)} \|w\| \xrightarrow{t \to +\infty} +\infty.
+    \]
+    Si queremos restringirnos a perturbaciones reales en $\mathbb{R}^N$: cuando $\lambda_1 \in \mathbb{R}$ podemos elegir $w \in \mathbb{R}^N \setminus \{0\}$; si $\lambda_1 = \alpha + i\beta \in \mathbb{C} \setminus \mathbb{R}$ (con $\alpha = \operatorname{Re} \lambda_1 > 0$ y $\beta \neq 0$), escribiendo $w = a + i b$ con $a, b \in \mathbb{R}^N$ (suponiendo $a \neq 0$, tras multiplicar $w$ por $i$ si fuese necesario), la solución real $e^{A(t - t_0)} a = \operatorname{Re}\bigl(e^{\lambda_1(t - t_0)} w\bigr)$ cumple en la sucesión de tiempos $t_k = t_0 + \frac{2\pi k}{\beta}$ ($k \in \mathbb{N}$):
+    \[
+        \|e^{A(t_k - t_0)} a\| = e^{\alpha (t_k - t_0)} \|a\| \xrightarrow{k \to +\infty} +\infty.
+    \]
+    Por consiguiente, para cualquier solución de referencia $u(t; t_0, u_0)$ y cualquier $\delta > 0$, tomando $x = u_0 + \tau a$ con $0 < \tau < \delta / \|a\|$ (de modo que $\|x - u_0\| < \delta$), se tiene
+    \[
+        \|u(t; t_0, x) - u(t; t_0, u_0)\| = \tau \|e^{A(t - t_0)} a\|,
+    \]
+    que no permanece acotada cuando $t \to +\infty$. Esto viola la definición de estabilidad de Lyapunov, por lo que $u(t; t_0, u_0)$ es \textbf{inestable}.
+\end{proof}
+
+Esta descomposición del espacio en direcciones de contracción y expansión exponencial motiva la noción de sistema hiperbólico:
+
+\begin{definición}[Sistema lineal hiperbólico, variedad estable e inestable]
+    Se dice que el sistema lineal $u' = A u$ es \textbf{hiperbólico} (o que la matriz $A$ es \textbf{hiperbólica}) cuando ningún autovalor tiene parte real nula:
+    \[
+        \operatorname{Re} \lambda \neq 0 \qquad \forall \lambda \in \sigma(A).
+    \]
+    En tal caso, $\mathbb{C}^N$ se descompone en suma directa como
+    \[
+        \mathbb{C}^N = \underbrace{\bigoplus_{\substack{\lambda \in \sigma(A) \\ \operatorname{Re} \lambda < 0}} N\bigl[(A - \lambda I)^{\nu(\lambda)}\bigr]}_{W^s \text{ (variedad estable)}} \oplus \underbrace{\bigoplus_{\substack{\lambda \in \sigma(A) \\ \operatorname{Re} \lambda > 0}} N\bigl[(A - \lambda I)^{\nu(\lambda)}\bigr]}_{W^u \text{ (variedad inestable)}},
+    \]
+    donde $W^s$ se denomina \textbf{variedad estable} y $W^u$ \textbf{variedad inestable}.
+\end{definición}
+
+Sobre $W^s$ todas las soluciones convergen exponencialmente hacia el equilibrio conforme $t \to +\infty$, mientras que sobre $W^u$ se alejan exponencialmente hacia infinito (y convergen al equilibrio cuando $t \to -\infty$). Cualquier otra trayectoria que no pertenezca a ninguno de estos dos subespacios invariantes describe un perfil hiperbólico asintótico a $W^s$ en el pasado y a $W^u$ en el futuro (de ahí la denominación de sistema \emph{hiperbólico}):
+
+\begin{center}
+\begin{tikzpicture}[>=stealth, scale=1.05]
+    % Variedad estable W^s (entra al origen)
+    \draw[thick, blue!75!black] (-2.4, 1.35) -- (2.4, -1.35);
+    \draw[->, very thick, blue!75!black] (-1.8, 1.0125) -- (-1.1, 0.61875);
+    \draw[->, very thick, blue!75!black] (1.8, -1.0125) -- (1.1, -0.61875);
+    \node[below right, blue!75!black, font=\small] at (2.35, -1.25) {$W^s$};
+
+    % Variedad inestable W^u (sale del origen)
+    \draw[thick, red!75!black] (-1.9, -1.7) -- (1.9, 1.7);
+    \draw[->, very thick, red!75!black] (0.7, 0.626) -- (1.35, 1.208);
+    \draw[->, very thick, red!75!black] (-0.7, -0.626) -- (-1.35, -1.208);
+    \node[above right, red!75!black, font=\small] at (1.85, 1.65) {$W^u$};
+
+    % Trayectorias hiperbólicas en los cuatro sectores
+    \foreach \k in {0.32, 0.72} {
+        % Sector superior derecho
+        \draw[thick, teal!80!black, domain=0.35:2.0, samples=45, ->]
+            plot ({ 0.9*(\k/\x) + 0.65*\x }, { -0.5*(\k/\x) + 0.58*\x });
+        % Sector inferior izquierdo
+        \draw[thick, teal!80!black, domain=0.35:2.0, samples=45, ->]
+            plot ({ -0.9*(\k/\x) - 0.65*\x }, { 0.5*(\k/\x) - 0.58*\x });
+        % Sector superior izquierdo
+        \draw[thick, teal!80!black, domain=0.35:2.0, samples=45, ->]
+            plot ({ -0.9*(\k/\x) + 0.65*\x }, { 0.5*(\k/\x) + 0.58*\x });
+        % Sector inferior derecho
+        \draw[thick, teal!80!black, domain=0.35:2.0, samples=45, ->]
+            plot ({ 0.9*(\k/\x) - 0.65*\x }, { -0.5*(\k/\x) - 0.58*\x });
+    }
+
+    \fill[black] (0, 0) circle (2pt);
+\end{tikzpicture}
+\end{center}
+
+\subsubsection{Estabilidad de equilibrios en sistemas autónomos: el sistema variacional}
+
+Consideremos finalmente un sistema autónomo no lineal en $\mathbb{R}^N$:
+\[
+    u' = f(u), \qquad \text{con } f \in \mathcal{C}^1(\mathbb{R}^N; \, \mathbb{R}^N),
+\]
+y sea $\omega \in f^{-1}(0)$ un punto de equilibrio (esto es, $f(\omega) = 0$, por lo que $u(t) \equiv \omega$ es una solución constante).
+
+Al ser $f$ diferenciable en $\omega$, su desarrollo de Taylor de primer orden en torno al equilibrio proporciona:
+\[
+    f(u) = \underbrace{f(\omega)}_{= \, 0} + Df(\omega)(u - \omega) + o(\|u - \omega\|) = Df(\omega)(u - \omega) + o(\|u - \omega\|).
+\]
+Sustituyendo en la ecuación del sistema, se tiene
+\[
+    u' = Df(\omega)(u - \omega) + o(\|u - \omega\|).
+\]
+Introduciendo la \textbf{variación} $v = u - \omega$, dado que $\omega$ es constante se cumple $v' = (u - \omega)' = u'$, con lo que la ecuación diferencial para la variación $v$ toma la forma:
+\[
+    v' = Df(\omega) v + o(\|v\|).
+\]
+Para estudiar el comportamiento local de las soluciones próximas a $\omega$ ($v \approx 0$), despreciamos el término infinitesimal de orden superior $o(\|v\|)$ y consideramos la aproximación lineal dada por la matriz jacobiana $Df(\omega)$:
+
+\begin{definición}[Sistema variacional (linealización en un equilibrio)]
+    Sea $u' = f(u)$ con $f \in \mathcal{C}^1(\mathbb{R}^N; \, \mathbb{R}^N)$ y sea $\omega \in f^{-1}(0)$ un punto de equilibrio. Se llama \textbf{sistema variacional} (o \textbf{linealización} del sistema en $\omega$) al sistema lineal asociado a la variación $v = u - \omega$:
+    \[
+        v' = Df(\omega) v.
+    \]
+\end{definición}
