@@ -2811,3 +2811,321 @@ Para estudiar el comportamiento local de las soluciones próximas a $\omega$ ($v
         v' = Df(\omega) v.
     \]
 \end{definición}
+
+\subsubsection{El teorema de Hartman-Grobman}
+
+\begin{teorema}[Hartman-Grobman]
+    Sean $f \in \mathcal{C}^1(\mathbb{R}^N; \, \mathbb{R}^N)$ y $\omega \in f^{-1}(0)$ un equilibrio hiperbólico. Entonces existen entornos $U$ de $\omega$ y $V$ de $0$ y un homeomorfismo $h \colon U \to V$, con $h(\omega) = 0$, que transforma las trayectorias de $u' = f(u)$ en $U$ en las trayectorias del sistema variacional $v' = Df(\omega) v$ en $V$, conservando el sentido del tiempo. Además, si $N = 2$ y $f \in \mathcal{C}^2$ en un entorno de $\omega$, el homeomorfismo $h$ es un \textbf{difeomorfismo}.
+\end{teorema}
+\textit{(En los apuntes solo aparece la última frase, el caso $N = 2$; el resto del enunciado lo he completado yo.)}
+
+\begin{center}
+\begin{tikzpicture}[>=stealth, scale=0.85]
+    % Silla lineal
+    \begin{scope}
+        \draw[thick] (-1.3,-1.3) -- (1.3,1.3);
+        \draw[thick] (-1.3,1.3) -- (1.3,-1.3);
+        \draw[->, thick] (1.1,-1.1) -- (0.55,-0.55);
+        \draw[->, thick] (-1.1,1.1) -- (-0.55,0.55);
+        \draw[->, thick] (0.3,0.3) -- (0.9,0.9);
+        \draw[->, thick] (-0.3,-0.3) -- (-0.9,-0.9);
+        \draw[thick, blue!70!black] plot[smooth] coordinates {(0.969,-0.799) (0.759,-0.525) (0.653,-0.355) (0.596,-0.234) (0.565,-0.140) (0.551,-0.062) (0.548,0.005) (0.552,0.066) (0.561,0.120) (0.574,0.171) (0.590,0.219) (0.608,0.265) (0.629,0.308) (0.650,0.350) (0.673,0.391) (0.697,0.431) (0.722,0.470) (0.748,0.509) (0.774,0.547) (0.800,0.584) (0.828,0.620) (0.855,0.657) (0.883,0.693) (0.911,0.728) (0.940,0.764) (0.969,0.799)};
+        \draw[thick, blue!70!black, ->] (0.650,0.350) -- (0.673,0.391);
+        \draw[thick, blue!70!black] plot[smooth] coordinates {(-0.799,0.969) (-0.525,0.759) (-0.355,0.653) (-0.234,0.596) (-0.140,0.565) (-0.062,0.551) (0.005,0.548) (0.066,0.552) (0.120,0.561) (0.171,0.574) (0.219,0.590) (0.265,0.608) (0.308,0.629) (0.350,0.650) (0.391,0.673) (0.431,0.697) (0.470,0.722) (0.509,0.748) (0.547,0.774) (0.584,0.800) (0.620,0.828) (0.657,0.855) (0.693,0.883) (0.728,0.911) (0.764,0.940) (0.799,0.969)};
+        \draw[thick, blue!70!black, ->] (0.350,0.650) -- (0.391,0.673);
+        \draw[thick, blue!70!black] plot[smooth] coordinates {(0.799,-0.969) (0.525,-0.759) (0.355,-0.653) (0.234,-0.596) (0.140,-0.565) (0.062,-0.551) (-0.005,-0.548) (-0.066,-0.552) (-0.120,-0.561) (-0.171,-0.574) (-0.219,-0.590) (-0.265,-0.608) (-0.308,-0.629) (-0.350,-0.650) (-0.391,-0.673) (-0.431,-0.697) (-0.470,-0.722) (-0.509,-0.748) (-0.547,-0.774) (-0.584,-0.800) (-0.620,-0.828) (-0.657,-0.855) (-0.693,-0.883) (-0.728,-0.911) (-0.764,-0.940) (-0.799,-0.969)};
+        \draw[thick, blue!70!black, ->] (-0.350,-0.650) -- (-0.391,-0.673);
+        \draw[thick, blue!70!black] plot[smooth] coordinates {(-0.969,0.799) (-0.759,0.525) (-0.653,0.355) (-0.596,0.234) (-0.565,0.140) (-0.551,0.062) (-0.548,-0.005) (-0.552,-0.066) (-0.561,-0.120) (-0.574,-0.171) (-0.590,-0.219) (-0.608,-0.265) (-0.629,-0.308) (-0.650,-0.350) (-0.673,-0.391) (-0.697,-0.431) (-0.722,-0.470) (-0.748,-0.509) (-0.774,-0.547) (-0.800,-0.584) (-0.828,-0.620) (-0.855,-0.657) (-0.883,-0.693) (-0.911,-0.728) (-0.940,-0.764) (-0.969,-0.799)};
+        \draw[thick, blue!70!black, ->] (-0.650,-0.350) -- (-0.673,-0.391);
+        \draw[thick, blue!70!black] plot[smooth] coordinates {(1.138,-0.629) (1.084,-0.525) (1.043,-0.433) (1.012,-0.352) (0.989,-0.278) (0.972,-0.211) (0.960,-0.149) (0.953,-0.092) (0.949,-0.038) (0.949,0.013) (0.951,0.062) (0.955,0.108) (0.961,0.152) (0.969,0.195) (0.978,0.236) (0.988,0.276) (1.000,0.315) (1.012,0.353) (1.026,0.390) (1.040,0.426) (1.055,0.461) (1.070,0.496) (1.087,0.530) (1.103,0.564) (1.121,0.597) (1.138,0.629)};
+        \draw[thick, blue!70!black, ->] (0.969,0.195) -- (0.978,0.236);
+        \draw[thick, blue!70!black] plot[smooth] coordinates {(-0.629,1.138) (-0.525,1.084) (-0.433,1.043) (-0.352,1.012) (-0.278,0.989) (-0.211,0.972) (-0.149,0.960) (-0.092,0.953) (-0.038,0.949) (0.013,0.949) (0.062,0.951) (0.108,0.955) (0.152,0.961) (0.195,0.969) (0.236,0.978) (0.276,0.988) (0.315,1.000) (0.353,1.012) (0.390,1.026) (0.426,1.040) (0.461,1.055) (0.496,1.070) (0.530,1.087) (0.564,1.103) (0.597,1.121) (0.629,1.138)};
+        \draw[thick, blue!70!black, ->] (0.195,0.969) -- (0.236,0.978);
+        \draw[thick, blue!70!black] plot[smooth] coordinates {(0.629,-1.138) (0.525,-1.084) (0.433,-1.043) (0.352,-1.012) (0.278,-0.989) (0.211,-0.972) (0.149,-0.960) (0.092,-0.953) (0.038,-0.949) (-0.013,-0.949) (-0.062,-0.951) (-0.108,-0.955) (-0.152,-0.961) (-0.195,-0.969) (-0.236,-0.978) (-0.276,-0.988) (-0.315,-1.000) (-0.353,-1.012) (-0.390,-1.026) (-0.426,-1.040) (-0.461,-1.055) (-0.496,-1.070) (-0.530,-1.087) (-0.564,-1.103) (-0.597,-1.121) (-0.629,-1.138)};
+        \draw[thick, blue!70!black, ->] (-0.195,-0.969) -- (-0.236,-0.978);
+        \draw[thick, blue!70!black] plot[smooth] coordinates {(-1.138,0.629) (-1.084,0.525) (-1.043,0.433) (-1.012,0.352) (-0.989,0.278) (-0.972,0.211) (-0.960,0.149) (-0.953,0.092) (-0.949,0.038) (-0.949,-0.013) (-0.951,-0.062) (-0.955,-0.108) (-0.961,-0.152) (-0.969,-0.195) (-0.978,-0.236) (-0.988,-0.276) (-1.000,-0.315) (-1.012,-0.353) (-1.026,-0.390) (-1.040,-0.426) (-1.055,-0.461) (-1.070,-0.496) (-1.087,-0.530) (-1.103,-0.564) (-1.121,-0.597) (-1.138,-0.629)};
+        \draw[thick, blue!70!black, ->] (-0.969,-0.195) -- (-0.978,-0.236);
+        \fill (0,0) circle (1.6pt);
+        \node[below] at (0,-1.5) {$v' = Df(\omega) v$};
+    \end{scope}
+    % Silla no lineal
+    \begin{scope}[xshift=4cm]
+        \draw[dashed, gray] (0,0) circle (1.6);
+        \draw[thick] (-1.3,-1.1) .. controls (-0.4,-0.2) and (0.4,0.3) .. (1.2,1.2) node[above right] {$\omega^u$};
+        \draw[thick] (-1.2,1.2) .. controls (-0.3,0.2) and (0.5,-0.5) .. (1.4,-0.8) node[right] {$\omega^s$};
+        \draw[->, thick] (1.2,-0.73) -- (0.7,-0.47);
+        \draw[->, thick] (-1.0,1.0) -- (-0.55,0.55);
+        \draw[->, thick] (0.3,0.25) -- (0.8,0.65);
+        \draw[->, thick] (-0.3,-0.28) -- (-0.8,-0.68);
+        \fill (0,0) circle (1.6pt);
+        \node[below] at (0,-1.7) {$u' = f(u)$};
+    \end{scope}
+    % Nodo y foco (lineal y no lineal)
+    \begin{scope}[xshift=8cm]
+        \foreach \a in {0,45,...,315} { \draw[thick, ->] (\a:1.2) -- (\a:0.35); }
+        \fill (0,0) circle (1.6pt);
+        \node[below] at (0,-1.5) {nodo};
+    \end{scope}
+    \begin{scope}[xshift=11.3cm]
+        \draw[thick, ->, domain=0:900, samples=120, smooth, variable=\t] plot ({(1.2*exp(-\t/360))*cos(\t)}, {(1.2*exp(-\t/360))*sin(\t)});
+        \fill (0,0) circle (1.6pt);
+        \node[below] at (0,-1.5) {foco};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\ejemplo{
+    \textbf{Equilibrio no hiperbólico.} Sea $\eta \in \mathbb{R}$ y consideremos
+    \[
+        \begin{pmatrix} u \\ v \end{pmatrix}' = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix} \begin{pmatrix} u \\ v \end{pmatrix} + \eta \begin{pmatrix} u(u^2 + v^2) \\ v(u^2 + v^2) \end{pmatrix} = f(u, v).
+    \]
+    Se tiene $f(0,0) = (0,0)$ y
+    \[
+        Df(0,0) = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}, \qquad \sigma\bigl(Df(0,0)\bigr) = \{ \pm i \},
+    \]
+    así que $\operatorname{Re} \lambda = 0$ y $(0,0)$ \textbf{no} es un equilibrio hiperbólico. Pasamos a polares, $\rho^2 = u^2 + v^2$, $u = \rho \cos \theta$, $v = \rho \sin \theta$. Con $\theta = \arctan \frac{v}{u}$:
+    \[
+        \theta' = \frac{v' u - v u'}{\rho^2} = \frac{u(-u + \eta v \rho^2) - v(v + \eta u \rho^2)}{\rho^2} = \frac{-u^2 - v^2}{\rho^2} = -1 \implies \theta(t) = -t + \theta_0,
+    \]
+    y
+    \[
+        \rho \rho' = u u' + v v' = u(v + \eta u \rho^2) + v(-u + \eta v \rho^2) = \eta u^2 \rho^2 + \eta v^2 \rho^2 = \eta \rho^4 \implies \rho' = \eta \rho^3.
+    \]
+    Así:
+    \begin{itemize}
+        \item si $\eta = 0$, $\rho' = 0$ y el origen es un \textbf{centro};
+        \item si $\eta < 0$, $\rho$ decrece y el origen es un \textbf{foco estable};
+        \item si $\eta > 0$, $\rho$ crece y el origen es un \textbf{foco inestable}.
+    \end{itemize}
+    \begin{center}
+    \begin{tikzpicture}[>=stealth, scale=0.8]
+        \begin{scope}
+            \draw[thick, red!75!black, ->, domain=0:1000, samples=140, smooth, variable=\t] plot ({(1.3*exp(-\t/400))*cos(-\t)}, {(1.3*exp(-\t/400))*sin(-\t)});
+            \fill (0,0) circle (1.6pt);
+            \node[below] at (0,-1.6) {$\eta < 0$: foco estable};
+        \end{scope}
+        \begin{scope}[xshift=4.2cm]
+            \foreach \r in {0.45, 0.85, 1.25} { \draw[thick, red!75!black] (0,0) circle (\r); \draw[->, thick, red!75!black] (0,\r) -- (0.05,\r); }
+            \fill (0,0) circle (1.6pt);
+            \node[below] at (0,-1.6) {$\eta = 0$: centro};
+        \end{scope}
+        \begin{scope}[xshift=8.4cm]
+            \draw[thick, red!75!black, ->, domain=0:1000, samples=140, smooth, variable=\t] plot ({(0.2*exp(\t/550))*cos(-\t)}, {(0.2*exp(\t/550))*sin(-\t)});
+            \fill (0,0) circle (1.6pt);
+            \node[below] at (0,-1.6) {$\eta > 0$: foco inestable};
+        \end{scope}
+    \end{tikzpicture}
+    \end{center}
+}
+
+\ejemplo{
+    \textbf{Competición con coexistencia.} Consideremos
+    \[
+        \begin{cases}
+            u' = u - u^2 - \frac{1}{2} u v \\
+            v' = v - v^2 - \frac{1}{2} u v \\
+            u(0) = u_0 \geq 0, \quad v(0) = v_0 \geq 0
+        \end{cases}
+    \]
+    Por ser Lipschitziana, existe una única solución maximal $(I, u, v)$ con $I = (T_{\min}, T_{\max})$. Nos preguntamos por $\lim_{t \to T_{\max}} (u(t), v(t))$.
+
+    \textbf{Caso $u_0 = v_0$.} Por la simetría del sistema, $(u, v) = (w, w)$ con
+    \[
+        \begin{cases}
+            w' = w - w^2 - \frac{1}{2} w^2 = w - \frac{3}{2} w^2 \\
+            w(0) = u_0 = v_0
+        \end{cases}
+    \]
+    cuya línea de fases tiene los equilibrios $0$ (inestable) y $\frac{2}{3}$ (estable). Si $u_0 \neq v_0$, $u$ y $v$ no tienen por qué coincidir.
+
+    \textbf{Signo de las soluciones.} El sistema es de tipo \textbf{Kolmogorov} ($u' = (1 - u - \frac{1}{2}v) u$, $v' = (1 - v - \frac{1}{2}u) v$), luego $u(t) > 0$ para todo $t$ si $u_0 > 0$, y $u_0 = 0$ implica $u \equiv 0$, de modo que $v$ resuelve la logística $v' = v - v^2$, $v(0) = v_0$. Análogamente, si $v_0 = 0$, entonces $u' = u - u^2$, $u(0) = u_0$. Si $u_0, v_0 > 0$, entonces $u(t), v(t) > 0$ para todo $t \in I$.
+
+    \textbf{Isoclinas y equilibrios.}
+    \[
+        u' = \Bigl(1 - u - \frac{v}{2}\Bigr) u = 0 \iff
+        \begin{cases} u = 0 \\ u + \frac{v}{2} = 1 \end{cases}
+        \qquad
+        v' = \Bigl(1 - v - \frac{u}{2}\Bigr) v = 0 \iff
+        \begin{cases} v = 0 \\ v + \frac{u}{2} = 1 \end{cases}
+    \]
+    Las rectas $u + \frac{v}{2} = 1$ (pasa por $(1,0)$ y $(0,2)$) y $v + \frac{u}{2} = 1$ (pasa por $(0,1)$ y $(2,0)$) se cortan en el punto que resuelve
+    \[
+        \begin{pmatrix} 1 & \frac{1}{2} \\ \frac{1}{2} & 1 \end{pmatrix} \begin{pmatrix} u \\ v \end{pmatrix} = \begin{pmatrix} 1 \\ 1 \end{pmatrix}
+        \implies
+        u = \frac{\begin{vmatrix} 1 & \frac{1}{2} \\ 1 & 1 \end{vmatrix}}{\frac{3}{4}} = \frac{2}{3}, \qquad
+        v = \frac{\begin{vmatrix} 1 & 1 \\ \frac{1}{2} & 1 \end{vmatrix}}{\frac{3}{4}} = \frac{2}{3}.
+    \]
+    Los equilibrios en el primer cuadrante son $(0,0)$, $(1,0)$, $(0,1)$ y $\bigl(\frac{2}{3}, \frac{2}{3}\bigr)$. Sobre la isoclina $u + \frac{v}{2} = 1$ (donde $u' = 0$),
+    \[
+        v' = \Bigl(1 - v - \frac{1}{2}\Bigl(1 - \frac{v}{2}\Bigr)\Bigr) v = \Bigl(\frac{1}{2} - \frac{3}{4} v\Bigr) v
+        \begin{cases} < 0 & \text{si } v > \frac{2}{3} \\ = 0 & \text{si } v = \frac{2}{3} \\ > 0 & \text{si } v < \frac{2}{3} \end{cases}
+    \]
+    y, análogamente, sobre $v + \frac{u}{2} = 1$ se tiene $u' = \bigl(\frac{1}{2} - \frac{3}{4} u\bigr) u$. En ambas isoclinas el campo empuja hacia $\bigl(\frac{2}{3}, \frac{2}{3}\bigr)$: los dos triángulos entre las isoclinas ``capturan'' todas las trayectorias.
+
+    \textbf{Linealización.}
+    \[
+        Df(u, v) = \begin{pmatrix} 1 - 2u - \frac{v}{2} & -\frac{u}{2} \\ -\frac{v}{2} & 1 - 2v - \frac{u}{2} \end{pmatrix}
+    \]
+    \begin{itemize}
+        \item $Df(0,0) = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$, $\sigma = \{1\}$: \textbf{nodo inestable}.
+        \item $Df(1,0) = \begin{pmatrix} -1 & -\frac{1}{2} \\ 0 & \frac{1}{2} \end{pmatrix}$, $\sigma = \{-1, \frac{1}{2}\}$: \textbf{silla}.
+        \item $Df(0,1) = \begin{pmatrix} \frac{1}{2} & 0 \\ -\frac{1}{2} & -1 \end{pmatrix}$, $\sigma = \{-1, \frac{1}{2}\}$: \textbf{silla}.
+        \item $Df\bigl(\frac{2}{3}, \frac{2}{3}\bigr) = \begin{pmatrix} -\frac{2}{3} & -\frac{1}{3} \\ -\frac{1}{3} & -\frac{2}{3} \end{pmatrix}$: $\bigl(\lambda + \frac{2}{3}\bigr)^2 = \frac{1}{9}$, luego $\sigma = \{-\frac{1}{3}, -1\}$: \textbf{nodo estable}. \textit{(En los apuntes pone $\sigma = \{\frac{-2 \pm \sqrt{3}}{3}\}$, que es una errata: $\lambda + \frac{2}{3} = \pm\frac{1}{3}$.)}
+    \end{itemize}
+    Por el Teorema de Hartman-Grobman, con esto ya podemos representar el diagrama de fases:
+    \begin{center}
+    \begin{tikzpicture}[>=stealth, scale=1.7]
+        \draw[->] (-0.1,0) -- (2.3,0) node[right] {$u$};
+        \draw[->] (0,-0.1) -- (0,2.3) node[above] {$v$};
+        \draw[thin, gray] (1,0) -- (0,2);
+        \draw[thin, gray] (2,0) -- (0,1);
+        \draw[dashed, gray] (0,0) -- (1.9,1.9);
+        \node[below] at (1,0) {$(1,0)$}; \node[below] at (2,0) {$(2,0)$};
+        \node[left] at (0,1) {$(0,1)$}; \node[left] at (0,2) {$(0,2)$};
+        \node[below left] at (0,0) {$(0,0)$};
+        \node[above right] at (0.667,0.667) {$\bigl(\frac{2}{3}, \frac{2}{3}\bigr)$};
+        % ejes
+        \draw[->, thick, teal] (0.25,0) -- (0.55,0); \draw[->, thick, teal] (2.1,0) -- (1.5,0);
+        \draw[->, thick, teal] (0,0.25) -- (0,0.55); \draw[->, thick, teal] (0,2.1) -- (0,1.5);
+        % trayectorias (integradas numéricamente)
+        \draw[thick, teal] plot[smooth] coordinates {(0.020,0.010) (0.092,0.047) (0.163,0.085) (0.234,0.124) (0.304,0.166) (0.373,0.209) (0.443,0.256) (0.508,0.305) (0.572,0.357) (0.630,0.415) (0.680,0.479) (0.711,0.553) (0.696,0.632)};
+        \draw[thick, teal, ->] (0.443,0.256) -- (0.508,0.305);
+        \draw[thick, teal] plot[smooth] coordinates {(0.010,0.020) (0.047,0.092) (0.085,0.163) (0.124,0.234) (0.166,0.304) (0.209,0.373) (0.256,0.443) (0.305,0.508) (0.357,0.572) (0.415,0.630) (0.479,0.680) (0.553,0.711) (0.632,0.696)};
+        \draw[thick, teal, ->] (0.256,0.443) -- (0.305,0.508);
+        \draw[thick, teal] plot[smooth] coordinates {(0.030,0.150) (0.048,0.230) (0.067,0.309) (0.089,0.390) (0.114,0.470) (0.143,0.548) (0.176,0.622) (0.217,0.693) (0.270,0.754) (0.341,0.795) (0.421,0.801) (0.500,0.779) (0.571,0.742) (0.636,0.695)};
+        \draw[thick, teal, ->] (0.217,0.693) -- (0.270,0.754);
+        \draw[thick, teal] plot[smooth] coordinates {(0.150,0.030) (0.230,0.048) (0.309,0.067) (0.390,0.089) (0.470,0.114) (0.548,0.143) (0.622,0.176) (0.693,0.217) (0.754,0.270) (0.795,0.341) (0.801,0.421) (0.779,0.500) (0.742,0.571) (0.695,0.636)};
+        \draw[thick, teal, ->] (0.693,0.217) -- (0.754,0.270);
+        \draw[thick, teal] plot[smooth] coordinates {(2.200,0.400) (2.085,0.393) (1.985,0.386) (1.897,0.381) (1.784,0.374) (1.688,0.369) (1.606,0.365) (1.514,0.361) (1.419,0.357) (1.329,0.355) (1.245,0.356) (1.163,0.358) (1.082,0.365) (1.002,0.379) (0.924,0.405) (0.855,0.448) (0.799,0.505) (0.749,0.568) (0.699,0.631)};
+        \draw[thick, teal, ->] (1.329,0.355) -- (1.245,0.356);
+        \draw[thick, teal] plot[smooth] coordinates {(0.400,2.200) (0.393,2.085) (0.386,1.985) (0.381,1.897) (0.374,1.784) (0.369,1.688) (0.365,1.606) (0.361,1.514) (0.357,1.419) (0.355,1.329) (0.356,1.245) (0.358,1.163) (0.365,1.082) (0.379,1.002) (0.405,0.924) (0.448,0.855) (0.505,0.799) (0.568,0.749) (0.631,0.699)};
+        \draw[thick, teal, ->] (0.355,1.329) -- (0.356,1.245);
+        \draw[thick, teal] plot[smooth] coordinates {(2.200,1.600) (2.116,1.548) (2.040,1.500) (1.970,1.457) (1.847,1.379) (1.741,1.312) (1.651,1.254) (1.572,1.203) (1.503,1.159) (1.413,1.100) (1.338,1.051) (1.254,0.996) (1.186,0.951) (1.115,0.904) (1.048,0.860) (0.978,0.814) (0.908,0.769) (0.840,0.725) (0.771,0.685) (0.697,0.654)};
+        \draw[thick, teal, ->] (1.338,1.051) -- (1.254,0.996);
+        \draw[thick, teal] plot[smooth] coordinates {(1.600,2.200) (1.548,2.116) (1.500,2.040) (1.457,1.970) (1.379,1.847) (1.312,1.741) (1.254,1.651) (1.203,1.572) (1.159,1.503) (1.100,1.413) (1.051,1.338) (0.996,1.254) (0.951,1.186) (0.904,1.115) (0.860,1.048) (0.814,0.978) (0.769,0.908) (0.725,0.840) (0.685,0.771) (0.654,0.697)};
+        \draw[thick, teal, ->] (1.051,1.338) -- (0.996,1.254);
+        \draw[thick, teal] plot[smooth] coordinates {(1.000,0.002) (0.973,0.078) (0.946,0.153) (0.917,0.229) (0.886,0.304) (0.853,0.377) (0.817,0.449) (0.777,0.520) (0.733,0.587) (0.683,0.649)};
+        \draw[thick, teal, ->] (0.853,0.377) -- (0.817,0.449);
+        \draw[thick, teal] plot[smooth] coordinates {(0.002,1.000) (0.078,0.973) (0.153,0.946) (0.229,0.917) (0.304,0.886) (0.377,0.853) (0.449,0.817) (0.520,0.777) (0.587,0.733) (0.649,0.683)};
+        \draw[thick, teal, ->] (0.377,0.853) -- (0.449,0.817);
+        \draw[thick, teal] plot[smooth] coordinates {(2.200,0.050) (2.099,0.050) (2.010,0.050) (1.896,0.050) (1.800,0.050) (1.717,0.050) (1.624,0.050) (1.530,0.051) (1.439,0.052) (1.356,0.054) (1.275,0.057) (1.192,0.062) (1.112,0.071) (1.035,0.092) (0.971,0.141) (0.931,0.211) (0.897,0.284) (0.863,0.357) (0.827,0.429) (0.789,0.500) (0.746,0.568) (0.698,0.633)};
+        \draw[thick, teal, ->] (1.192,0.062) -- (1.112,0.071);
+        \draw[thick, teal] plot[smooth] coordinates {(0.050,2.200) (0.050,2.099) (0.050,2.010) (0.050,1.896) (0.050,1.800) (0.050,1.717) (0.050,1.624) (0.051,1.530) (0.052,1.439) (0.054,1.356) (0.057,1.275) (0.062,1.192) (0.071,1.112) (0.092,1.035) (0.141,0.971) (0.211,0.931) (0.284,0.897) (0.357,0.863) (0.429,0.827) (0.500,0.789) (0.568,0.746) (0.633,0.698)};
+        \draw[thick, teal, ->] (0.062,1.192) -- (0.071,1.112);
+        \draw[thick, teal] plot[smooth] coordinates {(1.300,2.200) (1.265,2.122) (1.203,1.985) (1.149,1.869) (1.103,1.768) (1.062,1.681) (1.026,1.605) (0.979,1.506) (0.939,1.423) (0.895,1.331) (0.858,1.256) (0.821,1.179) (0.785,1.104) (0.748,1.028) (0.713,0.951) (0.679,0.876) (0.650,0.801) (0.636,0.722)};
+        \draw[thick, teal, ->] (0.895,1.331) -- (0.858,1.256);
+        \draw[thick, teal] plot[smooth] coordinates {(2.200,1.000) (2.062,0.959) (1.944,0.924) (1.842,0.893) (1.753,0.865) (1.675,0.841) (1.574,0.810) (1.489,0.783) (1.394,0.753) (1.316,0.728) (1.235,0.703) (1.158,0.679) (1.077,0.655) (0.996,0.632) (0.916,0.613) (0.836,0.600) (0.756,0.604) (0.688,0.645)};
+        \draw[thick, teal, ->] (1.316,0.728) -- (1.235,0.703);
+        \foreach \p in {(0,0),(1,0),(0,1),(0.667,0.667)} { \fill[red!75!black] \p circle (0.9pt); }
+    \end{tikzpicture}
+    \end{center}
+    Por tanto, si $u_0 > 0$ y $v_0 > 0$,
+    \[
+        \lim_{t \to +\infty} (u(t), v(t)) = \Bigl(\frac{2}{3}, \frac{2}{3}\Bigr),
+    \]
+    que es el \textbf{estado de coexistencia}.
+}
+
+\ejemplo{
+    \textbf{Otro ejemplo.} Consideremos
+    \[
+        \begin{cases}
+            u' = 2u - u^2 - uv = (2 - u - v) u \\
+            v' = v - v^2 - 2uv = (1 - v - 2u) v \\
+            u(0) = u_0 \geq 0, \quad v(0) = v_0 \geq 0
+        \end{cases}
+    \]
+    con solución maximal $(I, u, v)$ dada por la teoría de Cauchy-Lipschitz. Las isoclinas son
+    \[
+        u' = 0 \iff \begin{cases} u = 0 \\ u + v = 2 \end{cases} \qquad
+        v' = 0 \iff \begin{cases} v = 0 \\ 2u + v = 1 \end{cases}
+    \]
+    La recta $u + v = 2$ pasa por $(2,0)$ y $(0,2)$, y la recta $2u + v = 1$ por $(\frac{1}{2}, 0)$ y $(0,1)$.
+    Los equilibrios son $(0,0)$, $(0,1)$ y $(2,0)$. Sobre los ejes, $u' = (2 - u) u$ y $v' = (1 - v) v$. Linealizamos:
+    \[
+        Df(u, v) = \begin{pmatrix} 2 - 2u - v & -u \\ -2v & 1 - 2v - 2u \end{pmatrix}
+    \]
+    \begin{itemize}
+        \item $Df(0,0) = \begin{pmatrix} 2 & 0 \\ 0 & 1 \end{pmatrix}$, $\sigma = \{2, 1\}$: \textbf{nodo inestable}.
+        \item $Df(2,0) = \begin{pmatrix} 2 - 4 & -2 \\ 0 & 1 - 4 \end{pmatrix} = \begin{pmatrix} -2 & -2 \\ 0 & -3 \end{pmatrix}$, $\sigma = \{-2, -3\}$: \textbf{nodo estable}.
+        \item $Df(0,1) = \begin{pmatrix} 1 & 0 \\ -2 & -1 \end{pmatrix}$, $\sigma = \{1, -1\}$: \textbf{silla}.
+    \end{itemize}
+    \begin{center}
+    \begin{tikzpicture}[>=stealth, scale=1.5]
+        \draw[->] (-0.1,0) -- (2.6,0) node[right] {$u$};
+        \draw[->] (0,-0.1) -- (0,2.4) node[above] {$v$};
+        \draw[thin, gray] (2,0) -- (0,2);
+        \draw[thin, gray] (0.5,0) -- (0,1);
+        \node[below left] at (0,0) {$(0,0)$}; \node[below] at (2,0) {$(2,0)$};
+        \node[left] at (0,1) {$(0,1)$}; \node[left] at (0,2) {$(0,2)$};
+        \draw[->, thick, teal] (0,0.2) -- (0,0.6); \draw[->, thick, teal] (0,2.2) -- (0,1.5);
+        \draw[->, thick, teal] (0.3,0) -- (1.0,0); \draw[->, thick, teal] (2.5,0) -- (2.2,0);
+        \draw[thick, teal] plot[smooth] coordinates {(0.020,0.010) (0.100,0.021) (0.180,0.026) (0.260,0.029) (0.345,0.031) (0.430,0.032) (0.515,0.032) (0.601,0.032) (0.687,0.031) (0.768,0.029) (0.853,0.028) (0.939,0.026) (1.027,0.023) (1.114,0.021) (1.200,0.019) (1.283,0.016) (1.370,0.014) (1.451,0.012) (1.533,0.009) (1.618,0.007) (1.701,0.005) (1.784,0.003) (1.865,0.002) (1.946,0.000)};
+        \draw[thick, teal, ->] (1.027,0.023) -- (1.114,0.021);
+        \draw[thick, teal] plot[smooth] coordinates {(0.010,0.050) (0.060,0.114) (0.132,0.154) (0.210,0.177) (0.292,0.189) (0.376,0.193) (0.456,0.193) (0.541,0.188) (0.627,0.180) (0.712,0.170) (0.794,0.159) (0.878,0.147) (0.965,0.133) (1.052,0.119) (1.139,0.104) (1.224,0.090) (1.306,0.077) (1.392,0.063) (1.473,0.051) (1.553,0.040) (1.636,0.029) (1.716,0.020) (1.795,0.012) (1.877,0.006) (1.957,0.001)};
+        \draw[thick, teal, ->] (0.965,0.133) -- (1.052,0.119);
+        \draw[thick, teal] plot[smooth] coordinates {(0.010,0.600) (0.017,0.681) (0.030,0.761) (0.080,0.824) (0.156,0.801) (0.224,0.758) (0.292,0.710) (0.359,0.662) (0.427,0.613) (0.497,0.565) (0.566,0.519) (0.637,0.474) (0.707,0.431) (0.776,0.391) (0.849,0.350) (0.926,0.310) (0.997,0.275) (1.071,0.241) (1.145,0.208) (1.226,0.175) (1.306,0.146) (1.383,0.119) (1.463,0.094) (1.544,0.072) (1.623,0.053) (1.705,0.035) (1.784,0.021) (1.865,0.010) (1.945,0.002)};
+        \draw[thick, teal, ->] (0.849,0.350) -- (0.926,0.310);
+        \draw[thick, teal] plot[smooth] coordinates {(0.010,0.990) (0.067,0.934) (0.126,0.879) (0.186,0.825) (0.248,0.772) (0.310,0.720) (0.376,0.667) (0.442,0.617) (0.508,0.569) (0.578,0.521) (0.648,0.474) (0.719,0.430) (0.789,0.389) (0.862,0.347) (0.938,0.307) (1.010,0.271) (1.083,0.237) (1.157,0.205) (1.238,0.172) (1.317,0.143) (1.394,0.116) (1.474,0.092) (1.553,0.070) (1.636,0.050) (1.716,0.033) (1.796,0.019) (1.877,0.009) (1.957,0.002)};
+        \draw[thick, teal, ->] (0.938,0.307) -- (1.010,0.271);
+        \draw[thick, teal] plot[smooth] coordinates {(0.003,1.300) (0.004,1.217) (0.005,1.136) (0.009,1.056) (0.036,0.980) (0.089,0.919) (0.148,0.862) (0.209,0.807) (0.269,0.755) (0.334,0.702) (0.400,0.650) (0.465,0.601) (0.534,0.551) (0.601,0.506) (0.668,0.462) (0.741,0.417) (0.811,0.376) (0.885,0.335) (0.963,0.295) (1.035,0.259) (1.109,0.226) (1.182,0.194) (1.263,0.163) (1.342,0.134) (1.424,0.107) (1.502,0.084) (1.584,0.062) (1.663,0.044) (1.743,0.028) (1.822,0.016) (1.903,0.006) (1.983,0.000)};
+        \draw[thick, teal, ->] (0.811,0.376) -- (0.885,0.335);
+        \draw[thick, teal] plot[smooth] coordinates {(0.200,2.300) (0.197,2.190) (0.195,2.091) (0.194,2.003) (0.193,1.899) (0.193,1.807) (0.193,1.726) (0.194,1.636) (0.197,1.543) (0.200,1.462) (0.206,1.380) (0.213,1.299) (0.225,1.212) (0.240,1.130) (0.261,1.047) (0.289,0.969) (0.324,0.893) (0.365,0.823) (0.413,0.756) (0.469,0.690) (0.527,0.630) (0.588,0.574) (0.650,0.522) (0.717,0.471) (0.784,0.424) (0.854,0.378) (0.928,0.334) (1.004,0.291) (1.076,0.254) (1.148,0.220) (1.228,0.185) (1.307,0.153) (1.383,0.125) (1.462,0.099) (1.542,0.075) (1.620,0.055) (1.703,0.037) (1.782,0.022) (1.863,0.011) (1.943,0.003)};
+        \draw[thick, teal, ->] (0.527,0.630) -- (0.588,0.574);
+        \draw[thick, teal] plot[smooth] coordinates {(0.800,2.300) (0.784,2.174) (0.770,2.061) (0.758,1.959) (0.748,1.866) (0.740,1.782) (0.729,1.669) (0.722,1.568) (0.717,1.479) (0.714,1.398) (0.712,1.302) (0.713,1.218) (0.717,1.124) (0.724,1.042) (0.736,0.954) (0.754,0.866) (0.776,0.787) (0.805,0.708) (0.843,0.629) (0.885,0.558) (0.937,0.488) (0.993,0.425) (1.052,0.368) (1.114,0.317) (1.185,0.266) (1.257,0.221) (1.329,0.181) (1.406,0.144) (1.480,0.113) (1.556,0.086) (1.635,0.061) (1.713,0.041) (1.792,0.024) (1.871,0.011) (1.951,0.002)};
+        \draw[thick, teal, ->] (0.805,0.708) -- (0.843,0.629);
+        \draw[thick, teal] plot[smooth] coordinates {(1.600,2.300) (1.571,2.201) (1.544,2.109) (1.520,2.023) (1.497,1.944) (1.457,1.801) (1.424,1.675) (1.395,1.564) (1.370,1.465) (1.349,1.376) (1.331,1.295) (1.309,1.188) (1.291,1.094) (1.278,1.012) (1.266,0.915) (1.260,0.831) (1.257,0.741) (1.261,0.649) (1.272,0.559) (1.293,0.473) (1.324,0.394) (1.364,0.321) (1.414,0.256) (1.471,0.199) (1.534,0.150) (1.606,0.106) (1.681,0.071) (1.758,0.043) (1.837,0.022) (1.917,0.007) (1.996,0.000)};
+        \draw[thick, teal, ->] (1.260,0.831) -- (1.257,0.741);
+        \draw[thick, teal] plot[smooth] coordinates {(2.500,1.500) (2.452,1.421) (2.408,1.348) (2.330,1.220) (2.263,1.109) (2.205,1.013) (2.155,0.929) (2.111,0.855) (2.056,0.759) (2.010,0.678) (1.961,0.587) (1.923,0.511) (1.887,0.434) (1.857,0.360) (1.833,0.283) (1.819,0.200) (1.828,0.117) (1.871,0.048) (1.942,0.010)};
+        \draw[thick, teal, ->] (2.010,0.678) -- (1.961,0.587);
+        \draw[thick, teal] plot[smooth] coordinates {(2.500,0.400) (2.419,0.337) (2.352,0.286) (2.285,0.236) (2.214,0.182) (2.148,0.133) (2.083,0.083) (2.021,0.031)};
+        \draw[thick, teal, ->] (2.214,0.182) -- (2.148,0.133);
+        \draw[thick, teal] plot[smooth] coordinates {(0.050,0.300) (0.093,0.368) (0.157,0.418) (0.233,0.441) (0.314,0.442) (0.395,0.430) (0.474,0.411) (0.552,0.387) (0.632,0.360) (0.711,0.332) (0.787,0.303) (0.868,0.273) (0.943,0.246) (1.021,0.218) (1.099,0.191) (1.176,0.165) (1.253,0.141) (1.335,0.117) (1.414,0.095) (1.494,0.075) (1.574,0.057) (1.655,0.040) (1.738,0.026) (1.819,0.014) (1.900,0.006) (1.980,0.000)};
+        \draw[thick, teal, ->] (1.021,0.218) -- (1.099,0.191);
+        \foreach \p in {(0,0),(2,0),(0,1)} { \fill[red!75!black] \p circle (1pt); }
+    \end{tikzpicture}
+    \end{center}
+}
+
+\begin{observación}[Ejercicios propuestos]
+    Hacer el mismo análisis con
+    \[
+        \begin{cases}
+            u' = 2u - u^2 - uv \\
+            v' = v - v^2 - 2uv \\
+            u(0) = u_0, \ v(0) = v_0 \geq 0
+        \end{cases}
+        \qquad \text{y} \qquad
+        \begin{cases}
+            u' = u - u^2 - 2uv \\
+            v' = v - v^2 - 2uv \\
+            u(0) = u_0, \ v(0) = v_0 \geq 0
+        \end{cases}
+    \]
+    El primero es el ejemplo anterior. Del segundo, en clase solo se dibujó el diagrama y se dijo que \textbf{siempre se extingue $u$ o $v$}.
+\end{observación}
+
+\subsubsection{Órbitas periódicas: el teorema de Poincaré-Bendixson}
+
+\ejemplo{
+    Consideremos
+    \[
+        \begin{cases}
+            u' = u + v - u^3 \\
+            v' = -u + v - v^3
+        \end{cases}
+    \]
+    Solo tiene un equilibrio, $(0,0)$. Con $\rho^2 = u^2 + v^2$, se tiene $\rho'(t) < 0$ si $u^2 + v^2 = R^2$ con $R \gg 1$: las órbitas se enrollan hacia una órbita cerrada, que es una \textbf{solución periódica}. Es el \textbf{Teorema de Poincaré-Bendixson}.
+    \begin{center}
+    \begin{tikzpicture}[>=stealth, scale=1.0]
+        \draw[thick, red!75!black] (0,0) circle (2);
+        \foreach \a in {0,30,...,330} { \draw[->, thick, red!75!black] (\a:2.45) -- (\a:2.1); }
+        \draw[very thick, red!75!black] (0,0) circle (1.1);
+        \draw[thick, red!60!black, ->, domain=0:1080, samples=160, smooth, variable=\t] plot ({(1.1 - 0.95*exp(-\t/300))*cos(-\t)}, {(1.1 - 0.95*exp(-\t/300))*sin(-\t)});
+        \draw[thick, red!60!black, ->, domain=0:900, samples=160, smooth, variable=\t] plot ({(1.1 + 0.8*exp(-\t/250))*cos(-\t+40)}, {(1.1 + 0.8*exp(-\t/250))*sin(-\t+40)});
+        \fill (0,0) circle (1.5pt);
+        \node[right, font=\small, align=left] at (2.5,0) {$\rho' < 0$ si $\rho = R \gg 1$;\\ las órbitas se enrollan\\ hacia una solución\\ periódica};
+    \end{tikzpicture}
+    \end{center}
+}
+\textit{(El enunciado del Teorema de Poincaré-Bendixson no aparece en los apuntes.)}

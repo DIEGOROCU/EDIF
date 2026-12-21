@@ -1529,7 +1529,7 @@ Probemos ahora el teorema.
 \subsubsection{Cuarto teorema fundamental}
 
 \begin{teorema}[Cuarto teorema fundamental de la teoría de Cauchy-Lipschitz]
-    Sean $J = [t_0, t_0 + T]$, $\Omega = B_R(q)$, $f \in C(J \times \overline{\Omega}, \mathbb{R}^N)$ una función globalmente Lipschitziana respecto a $u \in \overline{\Omega}$ (da igual poner $\Omega$ que $\overline{\Omega}$), uniformemente en $t \in J$. Entonces para cada $u_0 \in \Omega$, el Problema de Valor Inicial (PVI):
+    Sean $J = [t_0, t_0 + T]$, $\Omega = B_R(q)$ y $f \in C(J \times \overline{\Omega}, \mathbb{R}^N)$ una función globalmente Lipschitziana respecto a $u \in \overline{\Omega}$, uniformemente en $t \in J$ (da igual poner $\Omega$ que $\overline{\Omega}$). Entonces, para cada $u_0 \in \Omega$, el PVI
     \[
         (P) =
         \begin{cases}
@@ -1537,23 +1537,21 @@ Probemos ahora el teorema.
             u(t_0) = u_0
         \end{cases}
     \]
-    tiene una única solución maximal $(I_{\text{max}}, u_{\text{max}})$. Además, el intervalo maximal de existencia cumple que o bien $I_{\text{max}} = J$, o bien $I_{\text{max}} = [t_0, T_{\text{max}}]$ con $T_{\text{max}} < t_0 + T$. En este último caso, cuando la solución no alcanza todo el intervalo $J$, se cumple necesariamente que:
-    \[
-        u_{\text{max}}(T_{\text{max}}) \in \partial \Omega = \partial B_R(q)
-    \]
-    (si no, por Cauchy-Lipschitz local se podría prolongar).
+    tiene una única solución maximal $(I_{\text{max}}, u_{\text{max}})$ con valores en $\overline{\Omega}$, y se cumple una de las dos alternativas siguientes:
+    \begin{enumerate}
+        \item $I_{\text{max}} = J$.
+        \item $I_{\text{max}} = [t_0, T_{\text{max}}]$ con $T_{\text{max}} < t_0 + T$, y en ese caso $u_{\text{max}}(T_{\text{max}}) \in \partial \Omega = \partial B_R(q)$.
+    \end{enumerate}
 \end{teorema}
 
-Los cambios respecto de los teoremas anteriores vienen de que ahora $f$ está definida en un \textbf{cerrado} ($J \times \overline{\Omega}$), no en un abierto: a diferencia de los otros teoremas, aquí $f$ está definida en toda la adherencia, y por eso el intervalo maximal puede ser cerrado.
+La novedad respecto de los teoremas anteriores es que $f$ está definida en el \textbf{cerrado} $J \times \overline{\Omega}$: las soluciones pueden tocar $\partial \Omega$ y, por eso, el intervalo maximal puede ser cerrado.
+
+Ojo: esta solución maximal \textbf{no} es la que se obtiene aplicando los teoremas anteriores a $f|_{J \times \Omega}$. Aquella vive en el abierto $\Omega$, tiene intervalo $[t_0, T^*)$ y se detiene al acercarse a $\partial \Omega$ (tercer teorema). La de este teorema puede tocar la frontera y seguir; por ejemplo, si la órbita toca $\partial \Omega$ tangencialmente y vuelve a entrar.
 
 \begin{proof}
-    Sea $\Sigma$ el conjunto de todas las soluciones locales del PVI $(P)$. Es decir, $\Sigma$ está formado por los pares $(I, u_I)$ con $I = [t_0, t_0 + h)$ o $I = [t_0, t_0 + h]$, $I \subset J$, tales que $u_I \in \mathcal{C}^1(I; \overline{\Omega})$, $u_I(t_0) = u_0$, $u_I(t) \in \overline{\Omega}$ para todo $t \in I$, y cumplen la ecuación diferencial:
-    \[
-        u_I'(t) = f(t, u_I(t)), \quad \forall t \in I
-    \]
-    Como $u_0 \in \Omega$ y $\Omega = B_R(q)$ es abierto, podemos aplicar el Teorema de Cauchy-Lipschitz local a la restricción de $f$ a $J \times \Omega$ (que es continua y Lipschitziana respecto de $u$): existe al menos una solución local, por lo que $\Sigma \neq \emptyset$.
+    Sea $\Sigma$ el conjunto de soluciones locales de $(P)$ con valores en $\overline{\Omega}$, es decir, los pares $(I, u_I)$ con $I = [t_0, t_0 + h]$ o $I = [t_0, t_0 + h)$, $I \subset J$, $u_I \in C^1(I, \mathbb{R}^N)$, $u_I(t) \in \overline{\Omega}$ para todo $t \in I$, que resuelven $(P)$ en $I$. Como $u_0 \in \Omega$ y $\Omega$ es abierto, el Teorema local de Cauchy-Lipschitz aplicado a $f|_{J \times \Omega}$ da una solución local, luego $\Sigma \neq \emptyset$.
 
-    \textbf{Extensión de $f$.} Como $\overline{\Omega}$ es cerrado, aquí no podemos aplicar directamente el Teorema de unicidad global (que pide un abierto). Por eso extendemos $f$ a una función $F : J \times \mathbb{R}^N \to \mathbb{R}^N$ ``por los rayos'' que salen de $q$, igual que en la demostración del teorema local:
+    \textbf{Paso 1: unicidad.} Aquí no basta el Teorema de unicidad global. Su demostración aplica Cauchy-Lipschitz local en el punto $u_1(t_0^*) = u_2(t_0^*)$, que debe estar en el abierto $\Omega$; en cambio, las soluciones de $\Sigma$ pueden tocar $\partial \Omega$, y en un punto de la frontera el teorema local no se puede aplicar. Por eso extendemos $f$ a todo $\mathbb{R}^N$ ``por los rayos'' que salen de $q$, como en la demostración del teorema local:
     \[
         F(t, u) =
         \begin{cases}
@@ -1561,92 +1559,31 @@ Los cambios respecto de los teoremas anteriores vienen de que ahora $f$ está de
             f\left(t, \, q + R \dfrac{u - q}{\| u - q \|_2}\right), & \text{si } \| u - q \|_2 > R
         \end{cases}
     \]
-    De este modo, $F$ coincide con $f$ en su dominio original:
-    \[
-        F \mid_{J \times \overline{\Omega}} = f
-    \]
-    y, por el mismo argumento de los tres casos del teorema local (la proyección radial sobre la bola no aumenta distancias), $F$ es globalmente Lipschitziana respecto a $u \in \mathbb{R}^N$, uniformemente en $t \in J$, con la misma constante que $f$.
+    Así $F|_{J \times \overline{\Omega}} = f$ y, como la proyección radial sobre la bola no aumenta distancias, $F$ es globalmente Lipschitziana respecto a $u \in \mathbb{R}^N$, uniformemente en $t \in J$, con la misma constante que $f$.
 
-    Toda solución local $(I, u_I) \in \Sigma$ cumple $u_I(t) \in \overline{\Omega}$, luego $u_I'(t) = f(t, u_I(t)) = F(t, u_I(t))$: es decir, $u_I$ resuelve en $I$ el problema
-    \[
-        (P_F) \quad
-        \begin{cases}
-            u' = F(t, u) \\
-            u(t_0) = u_0
-        \end{cases}
-    \]
-    que, por el Teorema global de Cauchy-Lipschitz, tiene una única solución en $J$. Por tanto, dos soluciones locales coinciden en la intersección de sus intervalos.
+    Toda $(I, u_I) \in \Sigma$ toma valores en $\overline{\Omega}$, luego $u_I' = f(t, u_I) = F(t, u_I)$; es decir, $u_I$ resuelve en $I$ el problema $u' = F(t, u)$, $u(t_0) = u_0$. Por el Teorema global de Cauchy-Lipschitz, este tiene una única solución en $J$. Por tanto, dos soluciones de $\Sigma$ coinciden en la intersección de sus intervalos.
 
-    Definimos el intervalo maximal de existencia $I_{\text{max}}$ como la unión de todos los dominios de las soluciones en $\Sigma$:
+    \textbf{Paso 2: existencia de la solución maximal.} Con la unicidad del paso 1, el argumento es el mismo que en el Teorema de existencia de la solución maximal:
     \[
-        I_{\text{max}} = \bigcup_{(I, u_I) \in \Sigma} I
+        I_{\text{max}} = \bigcup_{(I, u_I) \in \Sigma} I, \qquad u_{\text{max}}(t) = u_I(t) \text{ si } t \in I,
     \]
-    y definimos la solución maximal como $u_{\text{max}}(t) = u_I(t)$ si $t \in I$. Por lo anterior, $u_{\text{max}}$ está bien definida, independientemente de la solución local $u_I$ elegida, y $(I_{\text{max}}, u_{\text{max}})$ es la solución maximal de $(P)$: toda solución local está definida en un intervalo contenido en $I_{\text{max}}$.
-    
-    A priori, el intervalo $I_{\text{max}}$ puede ser cerrado o semiabierto por la derecha:
-    \[
-        I_{\text{max}} = 
-        \begin{cases}
-            [t_0, T_{\text{max}}) \\
-            [t_0, T_{\text{max}}]
-        \end{cases}
-    \]
-    En principio, $(I_{\text{max}}, u_{\text{max}})$ ya es la solución maximal de $(P)$, pero no hemos acabado: hay que ver cómo es $I_{\text{max}}$.
+    que está bien definida y es la solución maximal de $(P)$ en $\Sigma$.
 
-    Supongamos por reducción al absurdo que $I_{\text{max}} = [t_0, T_{\text{max}})$. Consideremos la trayectoria de la solución:
+    \textbf{Paso 3: $I_{\text{max}}$ es cerrado.} Supongamos por reducción al absurdo que $I_{\text{max}} = [t_0, T_{\text{max}})$. Como $f$ es continua en el compacto $J \times \overline{\Omega}$, $\| f \|_\infty < +\infty$, y para todo $s, t \in I_{\text{max}}$:
     \[
-        \Gamma = \{ u_{\text{max}}(t) : t \in I_{\text{max}} \} \subset \overline{\Omega} = \overline{B}_R(q)
+        \| u_{\text{max}}(t) - u_{\text{max}}(s) \| = \left\| \int_s^t f(\tau, u_{\text{max}}(\tau)) \, d\tau \right\| \leq \| f \|_\infty \, | t - s |
     \]
-    Como $f$ es continua y $\overline{\Omega}$ es un conjunto compacto, $f$ está uniformemente acotada en $J \times \overline{\Omega}$, digamos por $\| f \|_\infty$. 
-    
-    Tomemos una sucesión $t_n = T_{\text{max}} - \frac{1}{n}$ tal que $t_n \nearrow T_{\text{max}}$. La sucesión $\{ u_{\text{max}}(t_n) \}_{n \geq 1}$ está contenida en $\Gamma$, que es acotada. Por el teorema de Bolzano-Weierstrass, existe una subsucesión convergente:
+    Así, $u_{\text{max}}$ cumple la condición de Cauchy cuando $t \nearrow T_{\text{max}}$, y como $\overline{\Omega}$ es cerrado, existe
     \[
-        u_{\text{max}}(t_{n_m}) \to u^* \in \overline{\Gamma} \subset \overline{\Omega}
+        u^* = \lim_{t \nearrow T_{\text{max}}} u_{\text{max}}(t) \in \overline{\Omega}
     \]
-    Para cualquier $t \in [t_0, T_{\text{max}})$, podemos estimar la distancia utilizando el Teorema Fundamental del Cálculo:
-    \[
-        \| u_{\text{max}}(t_{n_m}) - u_{\text{max}}(t) \| = \left\| \int_t^{t_{n_m}} u_{\text{max}}'(s) ds \right\| = \left\| \int_t^{t_{n_m}} f(s, u_{\text{max}}(s)) ds \right\| \leq \int_t^{t_{n_m}} \| f(s, u_{\text{max}}(s)) \| ds 
-    \]
-    \[
-        \leq \| f \|_\infty | t_{n_m} - t |, \quad \forall m \geq 1
-    \]
-    Tomando el límite cuando $m \to \infty$, obtenemos:
-    \[
-        \| u^* - u_{\text{max}}(t) \| \leq \| f \|_\infty | T_{\text{max}} - t |
-    \]
-    Esto implica que el límite lateral existe y está en el dominio:
-    \[
-        \lim_{t \nearrow T_{\text{max}}} u_{\text{max}}(t) = u^* \in \overline{\Omega}
-    \]
-    Al existir el límite, la solución se puede extender de forma continua hasta $T_{\text{max}}$, contradiciendo que el intervalo maximal sea semiabierto. Por lo tanto, el intervalo maximal debe ser cerrado:
-    \[
-        I_{\text{max}} = [t_0, T_{\text{max}}], \quad \text{con } T_{\text{max}} \leq t_0 + T
-    \]
-    Si $T_{\text{max}} = t_0 + T$, entonces $I_{\text{max}} = J$ y ya hemos acabado. Finalmente, supongamos que la solución no abarca todo el intervalo $J$, es decir, $T_{\text{max}} < t_0 + T$. Sabemos que $u_{\text{max}}(T_{\text{max}}) \in \overline{\Omega} = \Omega \cup \partial \Omega$. Tenemos dos posibilidades:
-    \[
-        \begin{cases}
-            u_{\text{max}}(T_{\text{max}}) \in \Omega \\
-            u_{\text{max}}(T_{\text{max}}) \in \partial \Omega
-        \end{cases}
-    \]
-    Si ocurriera que $u_{\text{max}}(T_{\text{max}}) \in \Omega$, podríamos plantear un nuevo problema de valor inicial partiendo de este punto:
-    \[
-        \begin{cases}
-            w'(t) = f(t, w(t)) \\
-            w(T_{\text{max}}) = u_{\text{max}}(T_{\text{max}}) \in \Omega
-        \end{cases}
-    \]
-    Dado que $u_{\text{max}}(T_{\text{max}})$ está en el interior del dominio $\Omega$, el teorema de existencia local garantizaría la existencia de una solución $w(t)$ en un intervalo $[T_{\text{max}}, T_{\text{max}} + \delta]$ para algún $\delta > 0$. Concatenando $u_{\text{max}}$ con $w$, la solución podría prolongarse estrictamente a la derecha de $T_{\text{max}}$, lo cual contradice que $(I_{\text{max}}, u_{\text{max}})$ sea la solución maximal.
-    
-    Por lo tanto, la única posibilidad compatible con la maximalidad de la solución es que alcance la frontera del dominio espacial:
-    \[
-        u_{\text{max}}(T_{\text{max}}) \in \partial \Omega
-    \]
+    (es el mismo argumento que en el tercer teorema, ahora sin distinguir casos porque $f$ está definida y acotada en todo $\overline{\Omega}$). Definiendo $u_{\text{max}}(T_{\text{max}}) = u^*$ y pasando al límite en $u_{\text{max}}(t) = u_0 + \int_{t_0}^t f(s, u_{\text{max}}(s)) \, ds$, se obtiene una solución $C^1$ en $[t_0, T_{\text{max}}]$ con valores en $\overline{\Omega}$: una prolongación estricta en $\Sigma$, lo que contradice la maximalidad. Luego $I_{\text{max}} = [t_0, T_{\text{max}}]$ con $T_{\text{max}} \leq t_0 + T$.
+
+    \textbf{Paso 4: si $I_{\text{max}} \neq J$, la solución está en la frontera.} Si $T_{\text{max}} < t_0 + T$ y $u_{\text{max}}(T_{\text{max}}) \in \Omega$, el Teorema local de Cauchy-Lipschitz aplicado en $(T_{\text{max}}, u_{\text{max}}(T_{\text{max}}))$ da una solución en $[T_{\text{max}}, T_{\text{max}} + \delta]$ y, pegándola con $u_{\text{max}}$, una prolongación estricta: contradicción. Por tanto, $u_{\text{max}}(T_{\text{max}}) \in \partial \Omega$.
 \end{proof}
+
 \begin{observación}
-    Hemos pedido originalmente que $\Omega$ sea una bola abierta para poder definir fácilmente una extensión globalmente Lipschitziana de $f$ a todo el espacio $\mathbb{R}^N$ (por ejemplo, mediante una proyección sobre la bola). Sin embargo, en general, el resultado sigue siendo válido si requerimos únicamente que $\Omega$ sea un conjunto abierto y acotado, lo cual nos garantiza que su clausura $\overline{\Omega}$ sea un conjunto compacto. 
-    
-    Es importante hacer una precisión sobre la extensión de la función: mientras que el teorema de Tietze-Urysohn nos garantiza la existencia de una extensión continua a todo el espacio para funciones continuas definidas en un cerrado, para preservar la condición de Lipschitz global (que es fundamental para aplicar el teorema de Cauchy-Lipschitz), se debe recurrir a resultados más específicos, como el teorema de extensión de McShane-Whitney (o de Kirszbraun). Estos teoremas nos aseguran que toda función Lipschitziana definida en un subconjunto puede extenderse a todo el espacio conservando su constante de Lipschitz.
+    Pedimos que $\Omega$ sea una bola solo para poder construir de forma explícita la extensión globalmente Lipschitziana $F$ mediante la proyección radial. El resultado sigue siendo válido con $\Omega$ abierto y acotado cualquiera (así $\overline{\Omega}$ es compacto), pero entonces la extensión no se obtiene con Tietze, que solo conserva la continuidad, sino con el teorema de extensión de McShane-Whitney (o de Kirszbraun), que conserva la constante de Lipschitz.
 \end{observación}
 
 \subsection{Mirar al pasado (Soluciones hacia atrás en el tiempo)}
