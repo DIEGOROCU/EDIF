@@ -1,9 +1,7 @@
 # Cambios:
 
-- Revisar teorema local de Cauchy-Lipschitz y su demostración.
-- Revisar teorema global de Cauchy-Lipschitz y su demostración.
-- Revisar la demostración del teorema de unicidad global
-- Revisar el inicio de la demostración del 4 teorema fundamental
+- Revisar demo Kamke (el 4 punto no esta, en el 2 punto no se demuestra la acotación uniforme)
+- Revisar demo Kneser
 
 ---
 
